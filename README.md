@@ -34,19 +34,34 @@ La `anon` sí se publica: es segura mientras RLS esté activo, que es lo que hac
 | `npm run build` | build de producción a `dist/` |
 | `npm run preview` | sirve `dist/` para probar la PWA |
 
-## Desplegar en Cloudflare Pages (gratis)
+## Desplegar en Cloudflare (gratis)
+
+El proyecto está desplegado como **Worker de assets estáticos** (no como Pages
+clásico), conectado al repo de GitHub: cada push a `main` republica solo.
 
 1. Sube el repo a GitHub.
-2. Cloudflare → Workers & Pages → Create → Pages → conecta el repo.
+2. Cloudflare → Workers & Pages → Create → conecta el repo.
 3. Build command `npm run build`, output directory `dist`.
-4. Settings → Environment variables: `VITE_SUPABASE_URL` y
-   `VITE_SUPABASE_ANON_KEY`.
+4. **Settings → Build → Variables and secrets** (no las del Worker):
+   `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` y `NODE_VERSION=22`.
 
-El fallback de SPA vive en `wrangler.jsonc`
-(`assets.not_found_handling: "single-page-application"`), **no** en un archivo
-`public/_redirects`: el runtime de assets de Cloudflare normaliza las rutas
-quitando `.html` y `/index`, así que una regla `/* /index.html 200` se detecta
-como bucle infinito y el deploy falla.
+Dos cosas que hacen perder una tarde si no se saben:
+
+- **Las variables van en las de _build_, no en las del Worker.** Las del Worker
+  son de tiempo de ejecución, para código de servidor; esta app es estática y
+  nunca las ve. Vite incrusta los valores al compilar, así que si faltan, el
+  build pasa sin error y la app publicada arranca muda: la pantalla de acceso
+  avisa que faltan credenciales. Cambiar las variables tampoco rehace el bundle
+  ya publicado — hay que lanzar un despliegue nuevo (`git commit --allow-empty`
+  o *Retry deployment*).
+- **El fallback de SPA vive en `wrangler.jsonc`**
+  (`assets.not_found_handling: "single-page-application"`), nunca en un archivo
+  `public/_redirects`. El runtime de assets normaliza las rutas quitando
+  `.html` y `/index`, así que una regla `/* /index.html 200` se detecta como
+  bucle infinito y tumba el deploy.
+
+El `name` de `wrangler.jsonc` (`duduuloop`) debe coincidir con el Worker que ya
+existe; si no, el despliegue crea uno nuevo.
 
 ## Cómo está armado
 

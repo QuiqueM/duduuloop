@@ -9,7 +9,6 @@
 <helmet>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
     a { color: #FF2E74; text-decoration: none; }
     a:hover { color: #FF7AA8; }
@@ -18,91 +17,155 @@
     button { font-family: inherit; }
   </style>
 </helmet>
-<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #140A10; color: #FFF0F5; display: flex; flex-direction: column;">
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #140A10; color: #FFF0F5;">
 
-  <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 54px 20px 0;">
-    <div style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 15px; background: #1F1017; border: 2.5px solid #33202A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
-    </div>
-    <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 24px; line-height: 1; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Desglose</div>
-  </div>
+  <div class="ddl-scroll" style="height: 844px; overflow-y: auto; padding-bottom: 130px;">
 
-  <div style="flex: 0 0 auto; display: flex; gap: 8px; padding: 20px 20px 0;">
-    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-      <button onClick="{{t.pick}}" style="flex: 1 1 0; height: 44px; border-radius: 15px; cursor: pointer; font-size: 13px; font-weight: 800; background: {{t.bg}}; color: {{t.fg}}; border: 2.5px solid {{t.bd}}; box-shadow: {{t.sh}};">{{t.label}}</button>
-    </sc-for>
-  </div>
-
-  <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 16px 20px 0;">
-    <button onClick="{{prev}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center;">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
-    </button>
-    <div style="flex: 1 1 auto; text-align: center; font-size: 14.5px; font-weight: 800; color: #FFE4EE;">{{rangeLabel}}</div>
-    <button onClick="{{next}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{nextOpacity}};">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"></path></svg>
-    </button>
-  </div>
-
-  <div class="ddl-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 22px 20px 34px; display: flex; flex-direction: column; gap: 26px;">
-
-    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 2px solid #2A1620;">
-      <div style="display: flex; flex-direction: column; gap: 5px;">
-        <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.7px; color: #8E6C7A;">TOTAL DEL PERIODO</div>
-        <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 38px; line-height: 1.1; color: {{accent}}; text-shadow: 2px 2px 0 #000000;">{{totalText}}</div>
+    <div style="position: relative; height: 176px; overflow: hidden;">
+      <img src="logo-tatuaje.jpg" alt="" style="position: absolute; left: 50%; top: -24px; width: 244px; height: 244px; transform: translateX(-50%); filter: blur(38px) saturate(1.5); opacity: 0.6;">
+      <img src="logo-tatuaje.jpg" alt="Du Duu Loop" style="position: absolute; left: 50%; top: 10px; width: 132px; height: 132px; transform: translateX(-50%); -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 46%, #000000 56%, rgba(0, 0, 0, 0) 100%); mask-image: radial-gradient(ellipse 48% 50% at 50% 46%, #000000 56%, rgba(0, 0, 0, 0) 100%);">
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 82px; background: linear-gradient(to bottom, rgba(20, 10, 16, 0) 0%, rgba(20, 10, 16, 0.8) 56%, #140A10 100%);"></div>
+      <div style="position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 10px; font-weight: 800; letter-spacing: 2.4px; color: #A8808F;">CONTROL DE GASTOS</div>
+      <div style="position: absolute; right: 16px; top: 12px; width: 40px; height: 40px; border-radius: 14px; border: 2px solid #33202A; background: rgba(31, 16, 23, 0.7); display: flex; align-items: center; justify-content: center; cursor: pointer;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9B7887" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15M10 16l-4-4 4-4M6 12h10"></path></svg>
       </div>
-      <div style="font-size: 12px; font-weight: 700; color: #9B7887; padding-bottom: 6px; text-align: right;">{{countText}}</div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 14px;">
-      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">POR CATEGORÍA</div>
-      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
-        <div style="font-size: 13.5px; font-weight: 700; color: #7A5A68; padding: 18px 0;">Sin gastos en este periodo.</div>
-      </sc-if>
-      <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; align-items: center; gap: 9px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="{{b.d1}}"></path><path d="{{b.d2}}"></path></svg>
-            <div style="flex: 1 1 auto; font-size: 13.5px; font-weight: 700; color: #FFF0F5;">{{b.name}}</div>
-            <div style="flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #9B7887;">{{b.pct}}</div>
-            <div style="flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #FFFFFF; min-width: 66px; text-align: right;">{{b.monto}}</div>
-          </div>
-          <div style="height: 12px; border-radius: 6px; background: #261520; overflow: hidden;">
-            <div style="height: 12px; border-radius: 6px; background: {{accent}}; width: {{b.w}};"></div>
-          </div>
-        </div>
-      </sc-for>
+    <div style="position: relative; margin: 6px 20px 0; padding: 17px 20px; border-radius: 26px; background: {{accent}}; border: 3px solid #000000; box-shadow: 6px 6px 0 #000000; overflow: hidden;">
+      <svg width="120" height="120" viewBox="0 0 24 24" fill="#000000" style="position: absolute; right: -26px; top: -22px; opacity: 0.13;"><path d="M12 20.6S3.4 15.2 3.4 9.4A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.2c0 5.8-8.6 11.2-8.6 11.2z"></path></svg>
+      <div style="position: relative; font-size: 10.5px; font-weight: 800; letter-spacing: 1.7px; color: #2B0611;">TOTAL DEL PERIODO</div>
+      <div style="position: relative; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 44px; line-height: 1.16; color: #FFFFFF; text-shadow: 3px 3px 0 #000000; margin-top: 5px;">{{totalText}}</div>
+      <div style="position: relative; font-size: 12.5px; font-weight: 700; color: #3D0A1B; margin-top: 3px;">{{countText}}</div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px; border-top: 2px solid #2A1620;">
-      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A; padding-top: 16px;">ÚLTIMOS 6 MESES</div>
-      <div style="display: flex; align-items: flex-end; gap: 10px; height: 142px;">
-        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
-          <div style="flex: 1 1 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px;">
-            <div style="font-size: 10px; font-weight: 800; color: #FFE4EE; min-height: 13px;">{{m.value}}</div>
-            <div style="width: 100%; height: {{m.h}}; background: {{m.fill}}; border-radius: 5px 5px 2px 2px;"></div>
-            <div style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: {{m.labelColor}}; text-transform: uppercase;">{{m.label}}</div>
-          </div>
+    <div style="position: sticky; top: 0; z-index: 10; background: #140A10; padding-bottom: 12px;">
+      <div style="display: flex; gap: 8px; padding: 18px 20px 0;">
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+          <button onClick="{{t.pick}}" style="flex: 1 1 0; height: 44px; border-radius: 15px; cursor: pointer; font-size: 13px; font-weight: 800; background: {{t.bg}}; color: {{t.fg}}; border: 2.5px solid {{t.bd}}; box-shadow: {{t.sh}};">{{t.label}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 16px 20px 0;">
+        <button onClick="{{prev}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
+        </button>
+        <div style="flex: 1 1 auto; text-align: center; font-size: 14.5px; font-weight: 800; color: #FFE4EE;">{{rangeLabel}}</div>
+        <button onClick="{{next}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{nextOpacity}};">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 20px 0;">
+      <div style="font-size: 13px; font-weight: 800; letter-spacing: 0.3px; color: #FFF0F5;">{{panelTitle}}</div>
+      <div style="display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 15px; border: 2px solid #33202A; background: #1D1018;">
+        <sc-for list="{{switchOpts}}" as="s" hint-placeholder-count="2">
+          <button onClick="{{s.pick}}" style="width: 48px; height: 36px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; border: 2px solid {{s.bd}}; background: {{s.bg}}; color: {{s.fg}};">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{s.d}}"></path></svg>
+          </button>
         </sc-for>
       </div>
     </div>
 
+    <div style="padding: 16px 20px 0;">
+
+      <sc-if value="{{esLista}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 46px 20px;">
+              <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4A2A36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6S3.4 15.2 3.4 9.4A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.2c0 5.8-8.6 11.2-8.6 11.2z"></path></svg>
+              <div style="font-size: 15px; font-weight: 800; color: #B8909F;">Sin gastos en este periodo</div>
+              <div style="font-size: 12.5px; font-weight: 600; color: #7A5A68; text-align: center; max-width: 220px; text-wrap: pretty;">Cambia el filtro o registra el primero con el botón de abajo.</div>
+            </div>
+          </sc-if>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+            <div style="position: relative; border-radius: 19px;">
+              <button onClick="{{r.remove}}" aria-label="Borrar gasto" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid #000000; background: #E11D48; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 #000000;">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7h13M10 11v5.4M14 11v5.4"></path><path d="M7.6 7l.8 12.2h7.2L16.4 7M9.6 7V4.8h4.8V7"></path></svg>
+              </button>
+              <div onPointerDown="{{r.down}}" onPointerMove="{{r.move}}" onPointerUp="{{r.up}}" onPointerCancel="{{r.cancel}}" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 19px; background: #1D1018; border: 2px solid #2E1A23; touch-action: pan-y; transform: translateX({{r.tx}}); transition: {{r.tr}};">
+                <div style="flex: 0 0 auto; width: 38px; height: 38px; border-radius: 13px; background: #2A1520; border: 2px solid #3A2029; display: flex; align-items: center; justify-content: center;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.d1}}"></path><path d="{{r.d2}}"></path></svg>
+                </div>
+                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+                  <div style="font-size: 14.5px; font-weight: 700; color: #FFF0F5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.nota}}</div>
+                  <div style="font-size: 11.5px; font-weight: 600; color: #9B7887;">{{r.meta}}</div>
+                </div>
+                <div style="flex: 0 0 auto; font-size: 15px; font-weight: 800; color: #FFFFFF;">{{r.monto}}</div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{esGraficas}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 26px;">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">POR CATEGORÍA</div>
+            <sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}">
+              <div style="font-size: 13.5px; font-weight: 700; color: #7A5A68; padding: 18px 0;">Sin gastos en este periodo.</div>
+            </sc-if>
+            <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 9px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="{{b.d1}}"></path><path d="{{b.d2}}"></path></svg>
+                  <div style="flex: 1 1 auto; font-size: 13.5px; font-weight: 700; color: #FFF0F5;">{{b.name}}</div>
+                  <div style="flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #9B7887;">{{b.pct}}</div>
+                  <div style="flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #FFFFFF; min-width: 66px; text-align: right;">{{b.monto}}</div>
+                </div>
+                <div style="height: 12px; border-radius: 6px; background: #261520; overflow: hidden;">
+                  <div style="height: 12px; border-radius: 6px; background: {{accent}}; width: {{b.w}};"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 14px; border-top: 2px solid #2A1620; padding-top: 16px;">
+            <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">ÚLTIMOS 6 MESES</div>
+            <div style="display: flex; align-items: flex-end; gap: 10px; height: 142px;">
+              <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+                <div style="flex: 1 1 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px;">
+                  <div style="font-size: 10px; font-weight: 800; color: #FFE4EE; min-height: 13px;">{{m.value}}</div>
+                  <div style="width: 100%; height: {{m.h}}; background: {{m.fill}}; border-radius: 5px 5px 2px 2px;"></div>
+                  <div style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: {{m.labelColor}}; text-transform: uppercase;">{{m.label}}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <sc-if value="{{haySnack}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 20px; right: 20px; bottom: 104px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 17px; background: #2A1520; border: 2px solid #3A2029; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);">
+      <div style="font-size: 13px; font-weight: 700; color: #FFE4EE;">Gasto eliminado</div>
+      <button onClick="{{undo}}" style="border: none; background: transparent; cursor: pointer; font-size: 13px; font-weight: 800; letter-spacing: 0.3px; color: {{accent}};">Deshacer</button>
+    </div>
+  </sc-if>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px 28px; pointer-events: none; background: linear-gradient(to top, #140A10 64%, rgba(20, 10, 16, 0));">
+    <div style="width: 100%; height: 58px; border-radius: 20px; background: {{accent}}; border: 3px solid #000000; box-shadow: 5px 5px 0 #000000; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; pointer-events: auto;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+      <span style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 19px; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Nuevo gasto</span>
+    </div>
   </div>
 
 </div>
 </x-dc>
 <script data-dc-script data-props='{"accent":{"editor":"color","default":"#FF2E74","options":["#FF2E74","#E0125C","#FF7AA8","#C9246B"]},"$preview":{"width":390,"height":844}}'>
 var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
-var CAP = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 var ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 var DAY = 86400000;
 var TODAY = Date.UTC(2026, 8, 14);
+var ABIERTO = -72;
 
 var CATS = {
   merc: { name: 'Mercancía', d1: 'M9.5 10h5v10.5h-5z', d2: 'M10.6 3.9l3-1.1v7.2h-3z' },
+  insumos: { name: 'Insumos', d1: 'M9.4 3.6h5.2v3H9.4z', d2: 'M8.4 6.6h7.2l.9 13.8H7.5z' },
+  nomina: { name: 'Nóminas', d1: 'M3.4 6.6h17.2v10.8H3.4z', d2: 'M12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 1 0 0-5.2M6.6 12h.01M17.4 12h.01' },
   renta: { name: 'Renta', d1: 'M4.6 9.6h14.8V20H4.6z', d2: 'M3 9.6l2-5.6h14l2 5.6' },
-  envio: { name: 'Envíos', d1: 'M12 3.6l8 4v8.8l-8 4-8-4V7.6z', d2: 'M4 7.6l8 4 8-4M12 11.6v8.8' },
-  ads: { name: 'Publicidad', d1: 'M4 10v4.4h4l6 3.9V6.1l-6 3.9z', d2: 'M17.4 9.3a4.2 4.2 0 0 1 0 6.1' },
+  eventos: { name: 'Eventos', d1: 'M4.2 6.4h15.6v13.2H4.2z', d2: 'M4.2 10.4h15.6M8.4 3.8v3.6M15.6 3.8v3.6' },
   otros: { name: 'Otros', d1: 'M4.6 4.6h7.6l7.8 7.8-7.6 7.6-7.8-7.8z', d2: 'M8.7 8.7h.01' }
 };
 
@@ -113,42 +176,47 @@ var SCOPES = [
   { id: 'anio', label: 'Año' }
 ];
 
+var VISTAS = [
+  { id: 'lista', d: 'M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01' },
+  { id: 'graficas', d: 'M5 20V10M12 20V4M19 20v-6' }
+];
+
 var DATA = [
   ['2026-09-14', 'merc', 'Labiales Ruby Rose x12', 1840],
-  ['2026-09-14', 'envio', 'Paquetería DHL', 320],
-  ['2026-09-14', 'otros', 'Bolsas y papel de regalo', 210],
-  ['2026-09-13', 'ads', 'Anuncio Instagram', 450],
+  ['2026-09-14', 'insumos', 'Bolsas y papel de regalo', 320],
+  ['2026-09-14', 'otros', 'Alcohol y algodón', 210],
+  ['2026-09-13', 'eventos', 'Stand en bazar del centro', 450],
   ['2026-09-13', 'merc', 'Base Maybelline x6', 1290],
   ['2026-09-11', 'merc', 'Paletas de sombras x8', 2160],
-  ['2026-09-11', 'otros', 'Alcohol y algodón', 145],
-  ['2026-09-10', 'envio', 'Envíos Estafeta (5 pedidos)', 560],
-  ['2026-09-08', 'ads', 'Impresión de flyers', 380],
+  ['2026-09-11', 'insumos', 'Aplicadores desechables', 145],
+  ['2026-09-10', 'nomina', 'Quincena Ana', 3200],
+  ['2026-09-08', 'insumos', 'Espejos y exhibidores', 380],
   ['2026-09-08', 'merc', 'Set de brochas x10', 1450],
   ['2026-09-05', 'renta', 'Renta local septiembre', 6500],
   ['2026-09-05', 'merc', 'Rímel voluminizador x6', 1680],
-  ['2026-09-03', 'envio', 'Paquetería DHL', 290],
+  ['2026-09-03', 'insumos', 'Toallitas desmaquillantes', 290],
   ['2026-09-03', 'otros', 'Luz y agua', 740],
   ['2026-09-01', 'merc', 'Pedido mayoreo skincare', 3250],
-  ['2026-09-01', 'ads', 'Publicidad Facebook', 600],
+  ['2026-09-01', 'eventos', 'Renta de mesa para expo', 600],
   ['2026-08-29', 'merc', 'Glosses x20', 1980],
-  ['2026-08-27', 'envio', 'Envíos de la semana', 480],
-  ['2026-08-25', 'ads', 'Anuncio Instagram', 500],
+  ['2026-08-27', 'insumos', 'Cajas y etiquetas', 480],
+  ['2026-08-25', 'nomina', 'Quincena Ana', 3200],
   ['2026-08-22', 'merc', 'Delineadores x15', 1120],
   ['2026-08-20', 'otros', 'Mantenimiento de vitrina', 850],
   ['2026-08-15', 'merc', 'Pedido mayoreo labiales', 4200],
-  ['2026-08-12', 'envio', 'Paquetería', 410],
+  ['2026-08-12', 'eventos', 'Bazar de temporada', 410],
   ['2026-08-10', 'renta', 'Renta local agosto', 6500],
-  ['2026-08-06', 'ads', 'Flyers y stickers', 620],
+  ['2026-08-06', 'insumos', 'Bolsas y moños', 620],
   ['2026-08-03', 'merc', 'Set brochas premium', 2340],
-  ['2026-08-01', 'otros', 'Limpieza y consumibles', 390],
+  ['2026-08-01', 'nomina', 'Quincena Ana', 3200],
   ['2026-07-28', 'merc', 'Pedido mayoreo sombras', 2600],
   ['2026-07-20', 'renta', 'Renta local julio', 6500],
-  ['2026-07-15', 'envio', 'Envíos del mes', 520],
-  ['2026-07-08', 'ads', 'Publicidad Facebook', 450],
+  ['2026-07-15', 'nomina', 'Quincena Ana', 3200],
+  ['2026-07-08', 'eventos', 'Feria de emprendedoras', 450],
   ['2026-07-02', 'merc', 'Rubores y iluminadores', 1890],
   ['2026-06-25', 'merc', 'Pedido mayoreo skincare', 3100],
   ['2026-06-12', 'renta', 'Renta local junio', 6500],
-  ['2026-06-05', 'envio', 'Envíos del mes', 470],
+  ['2026-06-05', 'insumos', 'Consumibles del mes', 470],
   ['2026-05-20', 'merc', 'Pedido mayoreo labiales', 2750],
   ['2026-05-10', 'renta', 'Renta local mayo', 6500],
   ['2026-04-18', 'merc', 'Paletas y brochas', 2400],
@@ -212,105 +280,193 @@ function labelFor(scope, r) {
     if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + ' – ' + b.getUTCDate() + ' ' + ABR[a.getUTCMonth()];
     return a.getUTCDate() + ' ' + ABR[a.getUTCMonth()] + ' – ' + b.getUTCDate() + ' ' + ABR[b.getUTCMonth()];
   }
-  if (scope === 'mes') return CAP[a.getUTCMonth()] + ' ' + a.getUTCFullYear();
+  if (scope === 'mes') return MESES[a.getUTCMonth()] + ' ' + a.getUTCFullYear();
   return String(a.getUTCFullYear());
-}
-
-function totalBetween(a, b) {
-  var t = 0;
-  for (var i = 0; i < DATA.length; i++) {
-    var d = parseDay(DATA[i][0]);
-    if (d >= a && d <= b) t += DATA[i][3];
-  }
-  return t;
 }
 
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { scope: 'mes', anchor: TODAY };
+    this.state = {
+      scope: 'mes',
+      anchor: TODAY,
+      vista: 'graficas',
+      borrados: [],
+      ultimo: null,
+      dragId: null,
+      startX: 0,
+      dx: 0,
+      abierto: null
+    };
+  }
+
+  componentWillUnmount() {
+    if (this.reloj) clearTimeout(this.reloj);
+  }
+
+  borrar(id) {
+    var self = this;
+    if (this.reloj) clearTimeout(this.reloj);
+    this.setState({
+      borrados: this.state.borrados.concat([id]),
+      ultimo: id,
+      abierto: null,
+      dragId: null,
+      dx: 0
+    });
+    this.reloj = setTimeout(function () { self.setState({ ultimo: null }); }, 4200);
   }
 
   renderVals() {
     var self = this;
     var accent = this.props.accent || '#FF2E74';
-    var scope = this.state.scope;
-    var anchor = this.state.anchor;
-    var r = rangeFor(scope, anchor);
+    var st = this.state;
+    var r = rangeFor(st.scope, st.anchor);
 
-    var items = DATA.filter(function (e) {
-      var t = parseDay(e[0]);
-      return t >= r[0] && t <= r[1];
-    });
-
-    var totals = {};
-    var total = 0;
-    for (var i = 0; i < items.length; i++) {
-      totals[items[i][1]] = (totals[items[i][1]] || 0) + items[i][3];
-      total += items[i][3];
+    var vivos = [];
+    for (var i = 0; i < DATA.length; i++) {
+      if (st.borrados.indexOf(i) === -1) vivos.push({ id: i, e: DATA[i] });
     }
 
-    var keys = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-    var max = keys.length ? totals[keys[0]] : 1;
-    var bars = keys.map(function (k) {
-      return {
-        name: CATS[k].name,
-        d1: CATS[k].d1,
-        d2: CATS[k].d2,
-        monto: money(totals[k]),
-        pct: Math.round((totals[k] / total) * 100) + '%',
-        w: Math.max(3, Math.round((totals[k] / total) * 100)) + '%'
-      };
+    var items = vivos.filter(function (x) {
+      var t = parseDay(x.e[0]);
+      return t >= r[0] && t <= r[1];
+    }).sort(function (a, b) {
+      return parseDay(b.e[0]) - parseDay(a.e[0]);
     });
 
+    var total = 0;
+    for (var j = 0; j < items.length; j++) total += items[j].e[3];
+
     var tabs = SCOPES.map(function (s) {
-      var on = s.id === scope;
+      var on = s.id === st.scope;
       return {
         label: s.label,
         bg: on ? '#FFE9F1' : 'transparent',
         fg: on ? '#16070D' : '#9B7887',
         bd: on ? '#000000' : '#33202A',
         sh: on ? '3px 3px 0 ' + accent : 'none',
-        pick: function () { self.setState({ scope: s.id }); }
+        pick: function () { self.setState({ scope: s.id, abierto: null }); }
       };
     });
 
-    var ad = new Date(anchor);
-    var mTotals = [];
-    var mMax = 1;
-    for (var j = 5; j >= 0; j--) {
-      var y = ad.getUTCFullYear();
-      var m = ad.getUTCMonth() - j;
-      var start = Date.UTC(y, m, 1);
-      var end = Date.UTC(y, m + 1, 0);
-      var v = totalBetween(start, end);
-      if (v > mMax) mMax = v;
-      mTotals.push({ start: start, v: v, idx: new Date(start).getUTCMonth(), year: new Date(start).getUTCFullYear(), isCurrent: j === 0 });
+    var switchOpts = VISTAS.map(function (v) {
+      var on = v.id === st.vista;
+      return {
+        d: v.d,
+        bg: on ? accent : 'transparent',
+        fg: on ? '#16070D' : '#9B7887',
+        bd: on ? '#000000' : 'transparent',
+        pick: function () { self.setState({ vista: v.id, abierto: null }); }
+      };
+    });
+
+    var rows = items.map(function (x) {
+      var c = CATS[x.e[1]];
+      var d = new Date(parseDay(x.e[0]));
+      var arrastrando = st.dragId === x.id;
+      var desplazado = arrastrando ? st.dx : (st.abierto === x.id ? ABIERTO : 0);
+      return {
+        d1: c.d1,
+        d2: c.d2,
+        nota: x.e[2],
+        meta: c.name + ' · ' + d.getUTCDate() + ' ' + ABR[d.getUTCMonth()],
+        monto: money(x.e[3]),
+        tx: desplazado + 'px',
+        tr: arrastrando ? 'none' : 'transform 0.18s ease',
+        down: function (ev) {
+          if (ev.currentTarget && ev.currentTarget.setPointerCapture) {
+            try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (err) { /* sin captura: sigue funcionando */ }
+          }
+          var yaAbierto = self.state.abierto === x.id;
+          self.setState({ dragId: x.id, startX: ev.clientX, dx: yaAbierto ? ABIERTO : 0, abierto: yaAbierto ? x.id : null });
+        },
+        move: function (ev) {
+          if (self.state.dragId !== x.id) return;
+          var base = self.state.abierto === x.id ? ABIERTO : 0;
+          var d2 = base + (ev.clientX - self.state.startX);
+          if (d2 > 0) d2 = 0;
+          if (d2 < ABIERTO) d2 = ABIERTO;
+          self.setState({ dx: d2 });
+        },
+        up: function () {
+          if (self.state.dragId !== x.id) return;
+          self.setState({ dragId: null, dx: 0, abierto: self.state.dx < -36 ? x.id : null });
+        },
+        cancel: function () {
+          if (self.state.dragId !== x.id) return;
+          self.setState({ dragId: null, dx: 0 });
+        },
+        remove: function () { self.borrar(x.id); }
+      };
+    });
+
+    var sumas = {};
+    for (var k = 0; k < items.length; k++) {
+      sumas[items[k].e[1]] = (sumas[items[k].e[1]] || 0) + items[k].e[3];
     }
-    var months = mTotals.map(function (mt) {
+    var claves = Object.keys(sumas).sort(function (a, b) { return sumas[b] - sumas[a]; });
+    var bars = claves.map(function (key) {
+      var share = total > 0 ? sumas[key] / total : 0;
+      return {
+        name: CATS[key].name,
+        d1: CATS[key].d1,
+        d2: CATS[key].d2,
+        monto: money(sumas[key]),
+        pct: Math.round(share * 100) + '%',
+        w: Math.max(3, Math.round(share * 100)) + '%'
+      };
+    });
+
+    var ad = new Date(st.anchor);
+    var cubos = [];
+    var maxMes = 1;
+    for (var back = 5; back >= 0; back--) {
+      var ini = Date.UTC(ad.getUTCFullYear(), ad.getUTCMonth() - back, 1);
+      var fin = Date.UTC(ad.getUTCFullYear(), ad.getUTCMonth() - back + 1, 0);
+      var suma = 0;
+      for (var q = 0; q < vivos.length; q++) {
+        var t2 = parseDay(vivos[q].e[0]);
+        if (t2 >= ini && t2 <= fin) suma += vivos[q].e[3];
+      }
+      if (suma > maxMes) maxMes = suma;
+      var di = new Date(ini);
+      cubos.push({ v: suma, idx: di.getUTCMonth(), year: di.getUTCFullYear(), actual: back === 0 });
+    }
+    var months = cubos.map(function (mt) {
       return {
         label: mt.idx === 0 ? ABR[mt.idx] + ' ' + String(mt.year).slice(2) : ABR[mt.idx],
-        value: (mt.isCurrent && scope === 'mes') ? shortMoney(mt.v) : '',
-        h: Math.max(4, Math.round((mt.v / mMax) * 96)) + 'px',
-        fill: mt.isCurrent ? accent : '#5E2338',
-        labelColor: mt.isCurrent ? '#FFE4EE' : '#8E6C7A'
+        value: (mt.actual && st.scope === 'mes') ? shortMoney(mt.v) : '',
+        h: Math.max(4, Math.round((mt.v / maxMes) * 96)) + 'px',
+        fill: mt.actual ? accent : '#5E2338',
+        labelColor: mt.actual ? '#FFE4EE' : '#8E6C7A'
       };
     });
 
-    var canNext = rangeFor(scope, shiftBy(scope, anchor, 1))[0] <= TODAY;
+    var canNext = rangeFor(st.scope, shiftBy(st.scope, st.anchor, 1))[0] <= TODAY;
 
     return {
       accent: accent,
       tabs: tabs,
+      switchOpts: switchOpts,
+      rows: rows,
       bars: bars,
       months: months,
-      empty: items.length === 0,
+      esLista: st.vista === 'lista',
+      esGraficas: st.vista === 'graficas',
+      panelTitle: st.vista === 'lista' ? 'Movimientos' : 'Desglose',
+      vacio: items.length === 0,
+      haySnack: st.ultimo !== null,
       totalText: money(total),
-      countText: items.length === 1 ? '1 gasto' : items.length + ' gastos',
-      rangeLabel: cap1(labelFor(scope, r)),
+      countText: items.length === 0 ? 'Sin movimientos registrados' : (items.length === 1 ? '1 gasto registrado' : items.length + ' gastos registrados'),
+      rangeLabel: cap1(labelFor(st.scope, r)),
       nextOpacity: canNext ? '1' : '0.35',
-      prev: function () { self.setState({ anchor: shiftBy(scope, anchor, -1) }); },
-      next: function () { if (canNext) self.setState({ anchor: shiftBy(scope, anchor, 1) }); }
+      prev: function () { self.setState({ anchor: shiftBy(st.scope, st.anchor, -1), abierto: null }); },
+      next: function () { if (canNext) self.setState({ anchor: shiftBy(st.scope, st.anchor, 1), abierto: null }); },
+      undo: function () {
+        if (self.reloj) clearTimeout(self.reloj);
+        self.setState({ borrados: st.borrados.filter(function (b) { return b !== st.ultimo; }), ultimo: null });
+      }
     };
   }
 }

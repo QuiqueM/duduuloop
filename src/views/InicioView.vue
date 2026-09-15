@@ -19,11 +19,11 @@ import {
   todayStamp,
   type Scope,
 } from '@/lib/periods'
-import type { PanelView } from '@/lib/types'
+import type { Expense, PanelView } from '@/lib/types'
 
 const VIEW_KEY = 'ddl.view'
 
-const { expenses, error, load, clear } = useExpenses()
+const { expenses, error, load, clear, removeExpense, restoreExpense } = useExpenses()
 const { signOut } = useSession()
 
 const scope = ref<Scope>('mes')
@@ -62,6 +62,41 @@ const periodItems = computed(() =>
 const total = computed(() => periodItems.value.reduce((sum, e) => sum + e.amount_cents, 0))
 const panelTitle = computed(() => (view.value === 'lista' ? 'Movimientos' : 'Desglose'))
 
+const borrado = ref<Expense | null>(null)
+const aviso = ref<string | null>(null)
+let relojBorrado: ReturnType<typeof setTimeout> | undefined
+let relojAviso: ReturnType<typeof setTimeout> | undefined
+
+function mostrarAviso(texto: string) {
+  aviso.value = texto
+  clearTimeout(relojAviso)
+  relojAviso = setTimeout(() => {
+    aviso.value = null
+  }, 4000)
+}
+
+async function borrar(e: Expense) {
+  const err = await removeExpense(e.id)
+  if (err) {
+    mostrarAviso(err)
+    return
+  }
+  borrado.value = e
+  clearTimeout(relojBorrado)
+  relojBorrado = setTimeout(() => {
+    borrado.value = null
+  }, 5000)
+}
+
+async function deshacer() {
+  const fila = borrado.value
+  if (!fila) return
+  borrado.value = null
+  clearTimeout(relojBorrado)
+  const err = await restoreExpense(fila)
+  if (err) mostrarAviso(err)
+}
+
 async function salir() {
   clear()
   await signOut()
@@ -86,6 +121,8 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('online', refresh)
   document.removeEventListener('visibilitychange', refresh)
+  clearTimeout(relojBorrado)
+  clearTimeout(relojAviso)
 })
 </script>
 
@@ -122,9 +159,24 @@ onUnmounted(() => {
 
       <div class="px-5 pt-4">
         <p v-if="error" class="m-0 mb-3 text-[12.5px] font-bold text-neon">{{ error }}</p>
-        <ExpenseList v-if="view === 'lista'" :items="periodItems" />
+        <ExpenseList v-if="view === 'lista'" :items="periodItems" @delete="borrar" />
         <Breakdown v-else :items="periodItems" :all="expenses" :anchor="anchor" :scope="scope" />
       </div>
+    </div>
+
+    <div
+      v-if="borrado || aviso"
+      class="pointer-events-none absolute inset-x-5 bottom-[104px] z-20 flex items-center justify-between gap-3 rounded-[17px] border-2 border-[#3A2029] bg-surface-2 px-4 py-3 shadow-[0_10px_26px_rgba(0,0,0,0.5)]"
+    >
+      <p class="m-0 text-[13px] font-bold text-[#FFE4EE]">{{ aviso ?? 'Gasto eliminado' }}</p>
+      <button
+        v-if="borrado"
+        type="button"
+        class="pointer-events-auto cursor-pointer border-none bg-transparent text-[13px] font-extrabold tracking-[0.3px] text-neon"
+        @click="deshacer"
+      >
+        Deshacer
+      </button>
     </div>
 
     <div

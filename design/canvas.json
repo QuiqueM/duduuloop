@@ -1,13 +1,15 @@
 {
   "artboards": [
-    { "file": "Main.dc.html", "title": "Inicio", "x": 0, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    { "file": "NuevoGasto.dc.html", "title": "Nuevo gasto", "x": 490, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    { "file": "Desglose.dc.html", "title": "Desglose", "x": 980, "y": 0, "w": 390, "h": 844, "is_interactive": true }
+    { "file": "Main.dc.html", "title": "Inicio · Lista", "x": 0, "y": 0, "w": 390, "h": 844, "is_interactive": true },
+    { "file": "Desglose.dc.html", "title": "Inicio · Gráficas", "x": 490, "y": 0, "w": 390, "h": 844, "is_interactive": true },
+    { "file": "NuevoGasto.dc.html", "title": "Nuevo gasto", "x": 980, "y": 0, "w": 390, "h": 844, "is_interactive": true },
+    { "file": "Login.dc.html", "title": "Acceso", "x": 1470, "y": 0, "w": 390, "h": 844, "is_interactive": true }
   ],
   "annotations": [
-    { "id": "nota-inicio", "x": 0, "y": -170, "w": 390, "text": "Toca Día / Semana / Mes / Año y las flechas: el total y la lista se recalculan con datos de ejemplo de la tienda." },
-    { "id": "nota-alta", "x": 490, "y": -170, "w": 390, "text": "Escribe un monto, elige fecha y categoría y toca Guardar gasto para ver la confirmación." },
-    { "id": "nota-desglose", "x": 980, "y": -170, "w": 390, "text": "Mismo filtro de periodo, visto por categoría. Agregué esta pantalla porque elegiste categoría + nota: dime si sobra." }
+    { "id": "nota-inicio", "x": 0, "y": -280, "w": 390, "text": "Una sola pantalla, dos vistas: el interruptor de arriba a la derecha cambia entre Movimientos y Desglose sin perder el periodo.\n\nPara borrar, arrastra una fila hacia la izquierda y aparece el botón redondo. Después sale Deshacer por unos segundos." },
+    { "id": "nota-desglose", "x": 490, "y": -200, "w": 390, "text": "El mismo artboard con el interruptor puesto en Desglose, para verlos lado a lado. En la app es una sola pantalla." },
+    { "id": "nota-alta", "x": 980, "y": -200, "w": 390, "text": "Escribe un monto, elige fecha y categoría y toca Guardar gasto para ver la confirmación." },
+    { "id": "nota-login", "x": 1470, "y": -200, "w": 390, "text": "La pantalla de acceso: correo y contraseña, una sola cuenta, con el bloque centrado a lo alto." }
   ],
   "launch": { "view": "canvas" }
 }

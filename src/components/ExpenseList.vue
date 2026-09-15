@@ -1,8 +1,21 @@
 <script setup lang="ts">
+import { ref, watch } from 'vue'
 import ExpenseRow from './ExpenseRow.vue'
 import type { Expense } from '@/lib/types'
 
-defineProps<{ items: Expense[] }>()
+const props = defineProps<{ items: Expense[] }>()
+const emit = defineEmits<{ delete: [Expense] }>()
+
+/** Solo una fila abierta a la vez. */
+const openId = ref<string | null>(null)
+
+// Al cambiar de periodo o de vista, ninguna fila debe quedar abierta.
+watch(
+  () => props.items,
+  () => {
+    openId.value = null
+  },
+)
 </script>
 
 <template>
@@ -17,6 +30,14 @@ defineProps<{ items: Expense[] }>()
       </p>
     </div>
 
-    <ExpenseRow v-for="e in items" :key="e.id" :expense="e" />
+    <ExpenseRow
+      v-for="e in items"
+      :key="e.id"
+      :expense="e"
+      :open="openId === e.id"
+      @open="openId = e.id"
+      @close="openId = null"
+      @delete="emit('delete', e)"
+    />
   </div>
 </template>

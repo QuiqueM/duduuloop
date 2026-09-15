@@ -66,6 +66,13 @@ async function load(): Promise<void> {
   writeCache(uid, expenses.value)
 }
 
+/** Mas reciente primero; a igual fecha, lo ultimo capturado arriba. */
+function sortRows(a: Expense, b: Expense): number {
+  return a.spent_on === b.spent_on
+    ? b.created_at.localeCompare(a.created_at)
+    : b.spent_on.localeCompare(a.spent_on)
+}
+
 async function addExpense(input: NewExpense): Promise<string | null> {
   const uid = userId.value
   if (!uid) return 'Tu sesión expiró. Vuelve a entrar.'
@@ -79,11 +86,41 @@ async function addExpense(input: NewExpense): Promise<string | null> {
   if (err) return 'No se pudo guardar el gasto. Revisa tu conexión.'
 
   const row = data as Expense
-  expenses.value = [row, ...expenses.value].sort((a, b) =>
-    a.spent_on === b.spent_on
-      ? b.created_at.localeCompare(a.created_at)
-      : b.spent_on.localeCompare(a.spent_on),
-  )
+  expenses.value = [row, ...expenses.value].sort(sortRows)
+  writeCache(uid, expenses.value)
+  return null
+}
+
+async function removeExpense(id: string): Promise<string | null> {
+  const uid = userId.value
+  if (!uid) return 'Tu sesión expiró. Vuelve a entrar.'
+
+  const { error: err } = await supabase.from('expenses').delete().eq('id', id)
+  if (err) return 'No se pudo borrar el gasto. Revisa tu conexión.'
+
+  expenses.value = expenses.value.filter((e) => e.id !== id)
+  writeCache(uid, expenses.value)
+  return null
+}
+
+/**
+ * Deshacer: reinserta la MISMA fila con su id original. El borrado ya viajo a
+ * Supabase, asi que esto es un alta nueva; conservar el id mantiene el orden y
+ * evita duplicados si el usuario toca Deshacer dos veces.
+ */
+async function restoreExpense(row: Expense): Promise<string | null> {
+  const uid = userId.value
+  if (!uid) return 'Tu sesión expiró. Vuelve a entrar.'
+
+  const { data, error: err } = await supabase
+    .from('expenses')
+    .insert({ ...row, user_id: uid })
+    .select('id, spent_on, category, note, amount_cents, created_at')
+    .single()
+
+  if (err) return 'No se pudo recuperar el gasto.'
+
+  expenses.value = [data as Expense, ...expenses.value].sort(sortRows)
   writeCache(uid, expenses.value)
   return null
 }
@@ -117,6 +154,8 @@ export function useExpenses() {
     error: computed(() => error.value),
     load,
     addExpense,
+    removeExpense,
+    restoreExpense,
     clear,
   }
 }

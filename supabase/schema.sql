@@ -8,7 +8,7 @@ create table if not exists public.expenses (
                 references auth.users (id) on delete cascade,
   spent_on      date not null,
   category      text not null
-                check (category in ('merc', 'renta', 'envio', 'ads', 'otros')),
+                check (category in ('merc', 'insumos', 'nomina', 'renta', 'eventos', 'otros')),
   note          text not null default '',
   -- El monto va en CENTAVOS (entero). Sumar enteros no acumula error de
   -- redondeo; numeric/float si. La app convierte al mostrar.

@@ -24,18 +24,20 @@ async function entrar() {
 </script>
 
 <template>
-  <main class="flex h-full flex-col overflow-y-auto px-6 pb-10 pt-5">
-    <div class="relative mx-auto h-[150px] w-full max-w-[260px] shrink-0">
-      <img :src="logo" alt="" aria-hidden="true" class="absolute left-1/2 top-0 h-[210px] w-[210px] -translate-x-1/2 opacity-55 blur-[36px] saturate-150" />
-      <img :src="logo" alt="Du Duu Loop" class="logo-mask absolute left-1/2 top-0 h-[150px] w-[150px] -translate-x-1/2" />
-    </div>
+  <main class="flex h-full flex-col overflow-y-auto px-6">
+    <!-- my-auto centra el bloque a lo alto y deja scroll si la pantalla es corta. -->
+    <div class="my-auto w-full py-8">
+      <div class="relative mx-auto h-[150px] w-full max-w-[260px]">
+        <img :src="logo" alt="" aria-hidden="true" class="absolute left-1/2 top-0 h-[210px] w-[210px] -translate-x-1/2 opacity-55 blur-[36px] saturate-150" />
+        <img :src="logo" alt="Du Duu Loop" class="logo-mask absolute left-1/2 top-0 h-[150px] w-[150px] -translate-x-1/2" />
+      </div>
 
-    <h1 class="text-sticker m-0 mt-2 text-center font-display text-[26px] text-white">Du Duu Loop</h1>
-    <p class="m-0 mt-1.5 text-center text-[10px] font-extrabold tracking-[2.2px] text-muted-2">
+    <h1 class="text-sticker relative m-0 mt-2 text-center font-display text-[26px] text-white">Du Duu Loop</h1>
+    <p class="relative m-0 mt-1.5 text-center text-[10px] font-extrabold tracking-[2.2px] text-muted-2">
       CONTROL DE GASTOS
     </p>
 
-    <form class="mt-9 flex flex-col gap-4" @submit.prevent="entrar">
+    <form class="relative mt-9 flex flex-col gap-4" @submit.prevent="entrar">
       <div class="flex flex-col gap-2.5">
         <label for="email" class="text-[10px] font-extrabold tracking-[1.8px] text-muted-2">CORREO</label>
         <input
@@ -73,5 +75,6 @@ async function entrar() {
         </span>
       </StickerButton>
     </form>
+    </div>
   </main>
 </template>
