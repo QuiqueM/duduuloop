@@ -1,0 +1,13 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html", "title": "Inicio", "x": 0, "y": 0, "w": 390, "h": 844, "is_interactive": true },
+    { "file": "NuevoGasto.dc.html", "title": "Nuevo gasto", "x": 490, "y": 0, "w": 390, "h": 844, "is_interactive": true },
+    { "file": "Desglose.dc.html", "title": "Desglose", "x": 980, "y": 0, "w": 390, "h": 844, "is_interactive": true }
+  ],
+  "annotations": [
+    { "id": "nota-inicio", "x": 0, "y": -170, "w": 390, "text": "Toca Día / Semana / Mes / Año y las flechas: el total y la lista se recalculan con datos de ejemplo de la tienda." },
+    { "id": "nota-alta", "x": 490, "y": -170, "w": 390, "text": "Escribe un monto, elige fecha y categoría y toca Guardar gasto para ver la confirmación." },
+    { "id": "nota-desglose", "x": 980, "y": -170, "w": 390, "text": "Mismo filtro de periodo, visto por categoría. Agregué esta pantalla porque elegiste categoría + nota: dime si sobra." }
+  ],
+  "launch": { "view": "canvas" }
+}

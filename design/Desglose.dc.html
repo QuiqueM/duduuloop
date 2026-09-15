@@ -1,0 +1,319 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: #FF2E74; text-decoration: none; }
+    a:hover { color: #FF7AA8; }
+    .ddl-scroll { scrollbar-width: none; }
+    .ddl-scroll::-webkit-scrollbar { display: none; }
+    button { font-family: inherit; }
+  </style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #140A10; color: #FFF0F5; display: flex; flex-direction: column;">
+
+  <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 54px 20px 0;">
+    <div style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 15px; background: #1F1017; border: 2.5px solid #33202A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
+    </div>
+    <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 24px; line-height: 1; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Desglose</div>
+  </div>
+
+  <div style="flex: 0 0 auto; display: flex; gap: 8px; padding: 20px 20px 0;">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+      <button onClick="{{t.pick}}" style="flex: 1 1 0; height: 44px; border-radius: 15px; cursor: pointer; font-size: 13px; font-weight: 800; background: {{t.bg}}; color: {{t.fg}}; border: 2.5px solid {{t.bd}}; box-shadow: {{t.sh}};">{{t.label}}</button>
+    </sc-for>
+  </div>
+
+  <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 16px 20px 0;">
+    <button onClick="{{prev}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
+    </button>
+    <div style="flex: 1 1 auto; text-align: center; font-size: 14.5px; font-weight: 800; color: #FFE4EE;">{{rangeLabel}}</div>
+    <button onClick="{{next}}" style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 14px; background: #1F1017; border: 2.5px solid #33202A; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: {{nextOpacity}};">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"></path></svg>
+    </button>
+  </div>
+
+  <div class="ddl-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 22px 20px 34px; display: flex; flex-direction: column; gap: 26px;">
+
+    <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 2px solid #2A1620;">
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.7px; color: #8E6C7A;">TOTAL DEL PERIODO</div>
+        <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 38px; line-height: 1.1; color: {{accent}}; text-shadow: 2px 2px 0 #000000;">{{totalText}}</div>
+      </div>
+      <div style="font-size: 12px; font-weight: 700; color: #9B7887; padding-bottom: 6px; text-align: right;">{{countText}}</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">POR CATEGORÍA</div>
+      <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+        <div style="font-size: 13.5px; font-weight: 700; color: #7A5A68; padding: 18px 0;">Sin gastos en este periodo.</div>
+      </sc-if>
+      <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="{{b.d1}}"></path><path d="{{b.d2}}"></path></svg>
+            <div style="flex: 1 1 auto; font-size: 13.5px; font-weight: 700; color: #FFF0F5;">{{b.name}}</div>
+            <div style="flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #9B7887;">{{b.pct}}</div>
+            <div style="flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #FFFFFF; min-width: 66px; text-align: right;">{{b.monto}}</div>
+          </div>
+          <div style="height: 12px; border-radius: 6px; background: #261520; overflow: hidden;">
+            <div style="height: 12px; border-radius: 6px; background: {{accent}}; width: {{b.w}};"></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; padding-top: 6px; border-top: 2px solid #2A1620;">
+      <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A; padding-top: 16px;">ÚLTIMOS 6 MESES</div>
+      <div style="display: flex; align-items: flex-end; gap: 10px; height: 142px;">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+          <div style="flex: 1 1 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px;">
+            <div style="font-size: 10px; font-weight: 800; color: #FFE4EE; min-height: 13px;">{{m.value}}</div>
+            <div style="width: 100%; height: {{m.h}}; background: {{m.fill}}; border-radius: 5px 5px 2px 2px;"></div>
+            <div style="font-size: 10.5px; font-weight: 800; letter-spacing: 0.4px; color: {{m.labelColor}}; text-transform: uppercase;">{{m.label}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#FF2E74","options":["#FF2E74","#E0125C","#FF7AA8","#C9246B"]},"$preview":{"width":390,"height":844}}'>
+var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+var CAP = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+var ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+var DAY = 86400000;
+var TODAY = Date.UTC(2026, 8, 14);
+
+var CATS = {
+  merc: { name: 'Mercancía', d1: 'M9.5 10h5v10.5h-5z', d2: 'M10.6 3.9l3-1.1v7.2h-3z' },
+  renta: { name: 'Renta', d1: 'M4.6 9.6h14.8V20H4.6z', d2: 'M3 9.6l2-5.6h14l2 5.6' },
+  envio: { name: 'Envíos', d1: 'M12 3.6l8 4v8.8l-8 4-8-4V7.6z', d2: 'M4 7.6l8 4 8-4M12 11.6v8.8' },
+  ads: { name: 'Publicidad', d1: 'M4 10v4.4h4l6 3.9V6.1l-6 3.9z', d2: 'M17.4 9.3a4.2 4.2 0 0 1 0 6.1' },
+  otros: { name: 'Otros', d1: 'M4.6 4.6h7.6l7.8 7.8-7.6 7.6-7.8-7.8z', d2: 'M8.7 8.7h.01' }
+};
+
+var SCOPES = [
+  { id: 'dia', label: 'Día' },
+  { id: 'semana', label: 'Semana' },
+  { id: 'mes', label: 'Mes' },
+  { id: 'anio', label: 'Año' }
+];
+
+var DATA = [
+  ['2026-09-14', 'merc', 'Labiales Ruby Rose x12', 1840],
+  ['2026-09-14', 'envio', 'Paquetería DHL', 320],
+  ['2026-09-14', 'otros', 'Bolsas y papel de regalo', 210],
+  ['2026-09-13', 'ads', 'Anuncio Instagram', 450],
+  ['2026-09-13', 'merc', 'Base Maybelline x6', 1290],
+  ['2026-09-11', 'merc', 'Paletas de sombras x8', 2160],
+  ['2026-09-11', 'otros', 'Alcohol y algodón', 145],
+  ['2026-09-10', 'envio', 'Envíos Estafeta (5 pedidos)', 560],
+  ['2026-09-08', 'ads', 'Impresión de flyers', 380],
+  ['2026-09-08', 'merc', 'Set de brochas x10', 1450],
+  ['2026-09-05', 'renta', 'Renta local septiembre', 6500],
+  ['2026-09-05', 'merc', 'Rímel voluminizador x6', 1680],
+  ['2026-09-03', 'envio', 'Paquetería DHL', 290],
+  ['2026-09-03', 'otros', 'Luz y agua', 740],
+  ['2026-09-01', 'merc', 'Pedido mayoreo skincare', 3250],
+  ['2026-09-01', 'ads', 'Publicidad Facebook', 600],
+  ['2026-08-29', 'merc', 'Glosses x20', 1980],
+  ['2026-08-27', 'envio', 'Envíos de la semana', 480],
+  ['2026-08-25', 'ads', 'Anuncio Instagram', 500],
+  ['2026-08-22', 'merc', 'Delineadores x15', 1120],
+  ['2026-08-20', 'otros', 'Mantenimiento de vitrina', 850],
+  ['2026-08-15', 'merc', 'Pedido mayoreo labiales', 4200],
+  ['2026-08-12', 'envio', 'Paquetería', 410],
+  ['2026-08-10', 'renta', 'Renta local agosto', 6500],
+  ['2026-08-06', 'ads', 'Flyers y stickers', 620],
+  ['2026-08-03', 'merc', 'Set brochas premium', 2340],
+  ['2026-08-01', 'otros', 'Limpieza y consumibles', 390],
+  ['2026-07-28', 'merc', 'Pedido mayoreo sombras', 2600],
+  ['2026-07-20', 'renta', 'Renta local julio', 6500],
+  ['2026-07-15', 'envio', 'Envíos del mes', 520],
+  ['2026-07-08', 'ads', 'Publicidad Facebook', 450],
+  ['2026-07-02', 'merc', 'Rubores y iluminadores', 1890],
+  ['2026-06-25', 'merc', 'Pedido mayoreo skincare', 3100],
+  ['2026-06-12', 'renta', 'Renta local junio', 6500],
+  ['2026-06-05', 'envio', 'Envíos del mes', 470],
+  ['2026-05-20', 'merc', 'Pedido mayoreo labiales', 2750],
+  ['2026-05-10', 'renta', 'Renta local mayo', 6500],
+  ['2026-04-18', 'merc', 'Paletas y brochas', 2400],
+  ['2026-04-09', 'renta', 'Renta local abril', 6500]
+];
+
+function parseDay(s) {
+  var p = s.split('-');
+  return Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+function money(n) {
+  var s = String(Math.round(n));
+  var out = '';
+  var c = 0;
+  for (var i = s.length - 1; i >= 0; i--) {
+    out = s.charAt(i) + out;
+    c++;
+    if (c % 3 === 0 && i > 0) out = ',' + out;
+  }
+  return '$' + out;
+}
+
+function shortMoney(n) {
+  if (n >= 1000) return '$' + (Math.round(n / 100) / 10) + 'k';
+  return money(n);
+}
+
+function rangeFor(scope, anchor) {
+  var d = new Date(anchor);
+  var y = d.getUTCFullYear();
+  var m = d.getUTCMonth();
+  if (scope === 'dia') return [anchor, anchor];
+  if (scope === 'semana') {
+    var s = anchor - d.getUTCDay() * DAY;
+    return [s, s + 6 * DAY];
+  }
+  if (scope === 'mes') return [Date.UTC(y, m, 1), Date.UTC(y, m + 1, 0)];
+  return [Date.UTC(y, 0, 1), Date.UTC(y, 11, 31)];
+}
+
+function shiftBy(scope, anchor, delta) {
+  var d = new Date(anchor);
+  var y = d.getUTCFullYear();
+  var m = d.getUTCMonth();
+  if (scope === 'dia') return anchor + delta * DAY;
+  if (scope === 'semana') return anchor + delta * 7 * DAY;
+  if (scope === 'mes') return Date.UTC(y, m + delta, 1);
+  return Date.UTC(y + delta, m, 1);
+}
+
+function cap1(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function labelFor(scope, r) {
+  var a = new Date(r[0]);
+  var b = new Date(r[1]);
+  if (scope === 'dia') return DIAS[a.getUTCDay()] + ' ' + a.getUTCDate() + ' de ' + MESES[a.getUTCMonth()];
+  if (scope === 'semana') {
+    if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + ' – ' + b.getUTCDate() + ' ' + ABR[a.getUTCMonth()];
+    return a.getUTCDate() + ' ' + ABR[a.getUTCMonth()] + ' – ' + b.getUTCDate() + ' ' + ABR[b.getUTCMonth()];
+  }
+  if (scope === 'mes') return CAP[a.getUTCMonth()] + ' ' + a.getUTCFullYear();
+  return String(a.getUTCFullYear());
+}
+
+function totalBetween(a, b) {
+  var t = 0;
+  for (var i = 0; i < DATA.length; i++) {
+    var d = parseDay(DATA[i][0]);
+    if (d >= a && d <= b) t += DATA[i][3];
+  }
+  return t;
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scope: 'mes', anchor: TODAY };
+  }
+
+  renderVals() {
+    var self = this;
+    var accent = this.props.accent || '#FF2E74';
+    var scope = this.state.scope;
+    var anchor = this.state.anchor;
+    var r = rangeFor(scope, anchor);
+
+    var items = DATA.filter(function (e) {
+      var t = parseDay(e[0]);
+      return t >= r[0] && t <= r[1];
+    });
+
+    var totals = {};
+    var total = 0;
+    for (var i = 0; i < items.length; i++) {
+      totals[items[i][1]] = (totals[items[i][1]] || 0) + items[i][3];
+      total += items[i][3];
+    }
+
+    var keys = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
+    var max = keys.length ? totals[keys[0]] : 1;
+    var bars = keys.map(function (k) {
+      return {
+        name: CATS[k].name,
+        d1: CATS[k].d1,
+        d2: CATS[k].d2,
+        monto: money(totals[k]),
+        pct: Math.round((totals[k] / total) * 100) + '%',
+        w: Math.max(3, Math.round((totals[k] / total) * 100)) + '%'
+      };
+    });
+
+    var tabs = SCOPES.map(function (s) {
+      var on = s.id === scope;
+      return {
+        label: s.label,
+        bg: on ? '#FFE9F1' : 'transparent',
+        fg: on ? '#16070D' : '#9B7887',
+        bd: on ? '#000000' : '#33202A',
+        sh: on ? '3px 3px 0 ' + accent : 'none',
+        pick: function () { self.setState({ scope: s.id }); }
+      };
+    });
+
+    var ad = new Date(anchor);
+    var mTotals = [];
+    var mMax = 1;
+    for (var j = 5; j >= 0; j--) {
+      var y = ad.getUTCFullYear();
+      var m = ad.getUTCMonth() - j;
+      var start = Date.UTC(y, m, 1);
+      var end = Date.UTC(y, m + 1, 0);
+      var v = totalBetween(start, end);
+      if (v > mMax) mMax = v;
+      mTotals.push({ start: start, v: v, idx: new Date(start).getUTCMonth(), year: new Date(start).getUTCFullYear(), isCurrent: j === 0 });
+    }
+    var months = mTotals.map(function (mt) {
+      return {
+        label: mt.idx === 0 ? ABR[mt.idx] + ' ' + String(mt.year).slice(2) : ABR[mt.idx],
+        value: (mt.isCurrent && scope === 'mes') ? shortMoney(mt.v) : '',
+        h: Math.max(4, Math.round((mt.v / mMax) * 96)) + 'px',
+        fill: mt.isCurrent ? accent : '#5E2338',
+        labelColor: mt.isCurrent ? '#FFE4EE' : '#8E6C7A'
+      };
+    });
+
+    var canNext = rangeFor(scope, shiftBy(scope, anchor, 1))[0] <= TODAY;
+
+    return {
+      accent: accent,
+      tabs: tabs,
+      bars: bars,
+      months: months,
+      empty: items.length === 0,
+      totalText: money(total),
+      countText: items.length === 1 ? '1 gasto' : items.length + ' gastos',
+      rangeLabel: cap1(labelFor(scope, r)),
+      nextOpacity: canNext ? '1' : '0.35',
+      prev: function () { self.setState({ anchor: shiftBy(scope, anchor, -1) }); },
+      next: function () { if (canNext) self.setState({ anchor: shiftBy(scope, anchor, 1) }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
