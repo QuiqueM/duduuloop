@@ -1,0 +1,15 @@
+{
+  // Despliegue en Cloudflare como Worker de solo assets estaticos.
+  // Sin "main": no hay codigo de servidor, unicamente el build de Vite.
+  "name": "duduuloop",
+  "compatibility_date": "2026-09-15",
+  "assets": {
+    "directory": "./dist",
+    // El SPA fallback va aqui, NO en public/_redirects: el runtime de assets
+    // normaliza las rutas quitando ".html" y "/index", asi que una regla
+    // "/* /index.html 200" se detecta como bucle infinito y tumba el deploy.
+    // Con esto, /nuevo o /login recargados sirven index.html y vue-router
+    // resuelve la ruta del lado del cliente.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -42,7 +42,11 @@ La `anon` sí se publica: es segura mientras RLS esté activo, que es lo que hac
 4. Settings → Environment variables: `VITE_SUPABASE_URL` y
    `VITE_SUPABASE_ANON_KEY`.
 
-`public/_redirects` ya trae el fallback de SPA (`/* /index.html 200`).
+El fallback de SPA vive en `wrangler.jsonc`
+(`assets.not_found_handling: "single-page-application"`), **no** en un archivo
+`public/_redirects`: el runtime de assets de Cloudflare normaliza las rutas
+quitando `.html` y `/index`, así que una regla `/* /index.html 200` se detecta
+como bucle infinito y el deploy falla.
 
 ## Cómo está armado
 
