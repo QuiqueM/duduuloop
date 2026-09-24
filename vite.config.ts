@@ -29,7 +29,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,png,svg}'],
+        globPatterns: ['**/*.{js,css,html,woff2,png,jpg,svg}'],
         // Las llamadas a Supabase no se cachean aqui: de la lectura sin
         // conexion se encarga la cache en localStorage (useExpenses).
         navigateFallbackDenylist: [/^\/auth/],

@@ -1,15 +1,105 @@
 {
   "artboards": [
-    { "file": "Main.dc.html", "title": "Inicio · Lista", "x": 0, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    { "file": "Desglose.dc.html", "title": "Inicio · Gráficas", "x": 490, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    { "file": "NuevoGasto.dc.html", "title": "Nuevo gasto", "x": 980, "y": 0, "w": 390, "h": 844, "is_interactive": true },
-    { "file": "Login.dc.html", "title": "Acceso", "x": 1470, "y": 0, "w": 390, "h": 844, "is_interactive": true }
+    {
+      "file": "Main.dc.html",
+      "title": "Inicio · Lista",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true
+    },
+    {
+      "file": "Desglose.dc.html",
+      "title": "Inicio · Gráficas",
+      "x": 490,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true
+    },
+    {
+      "file": "NuevoGasto.dc.html",
+      "title": "Nuevo gasto",
+      "x": 980,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true
+    },
+    {
+      "file": "Login.dc.html",
+      "title": "Acceso",
+      "x": 1470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true
+    },
+    {
+      "file": "Reporte.dc.html",
+      "title": "Reporte",
+      "x": 1960,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "is_interactive": true
+    },
+    {
+      "file": "ReportePDF.dc.html",
+      "title": "Reporte · PDF descargado",
+      "x": 2450,
+      "y": 0,
+      "w": 612,
+      "h": 792,
+      "is_interactive": false
+    }
   ],
   "annotations": [
-    { "id": "nota-inicio", "x": 0, "y": -280, "w": 390, "text": "Una sola pantalla, dos vistas: el interruptor de arriba a la derecha cambia entre Movimientos y Desglose sin perder el periodo.\n\nPara borrar, arrastra una fila hacia la izquierda y aparece el botón redondo. Después sale Deshacer por unos segundos." },
-    { "id": "nota-desglose", "x": 490, "y": -200, "w": 390, "text": "El mismo artboard con el interruptor puesto en Desglose, para verlos lado a lado. En la app es una sola pantalla." },
-    { "id": "nota-alta", "x": 980, "y": -200, "w": 390, "text": "Escribe un monto, elige fecha y categoría y toca Guardar gasto para ver la confirmación." },
-    { "id": "nota-login", "x": 1470, "y": -200, "w": 390, "text": "La pantalla de acceso: correo y contraseña, una sola cuenta, con el bloque centrado a lo alto." }
+    {
+      "id": "nota-inicio",
+      "x": 0,
+      "y": -280,
+      "w": 390,
+      "text": "Una sola pantalla, dos vistas: el interruptor de arriba a la derecha cambia entre Movimientos y Desglose sin perder el periodo.\n\nPara borrar, arrastra una fila hacia la izquierda y aparece el botón redondo. Después sale Deshacer por unos segundos."
+    },
+    {
+      "id": "nota-desglose",
+      "x": 490,
+      "y": -200,
+      "w": 390,
+      "text": "El mismo artboard con el interruptor puesto en Desglose, para verlos lado a lado. En la app es una sola pantalla."
+    },
+    {
+      "id": "nota-alta",
+      "x": 980,
+      "y": -200,
+      "w": 390,
+      "text": "Escribe un monto, elige fecha y categoría y toca Guardar gasto para ver la confirmación."
+    },
+    {
+      "id": "nota-login",
+      "x": 1470,
+      "y": -200,
+      "w": 390,
+      "text": "La pantalla de acceso: correo y contraseña, una sola cuenta, con el bloque centrado a lo alto."
+    },
+    {
+      "id": "nota-reporte",
+      "x": 1960,
+      "y": -280,
+      "w": 390,
+      "text": "Se entra con el botón de documento arriba a la izquierda de Inicio.\n\nElige Desde y Hasta (o un atajo: Este mes, Mes pasado, Este año). Abajo se ve al momento el total, el subtotal por categoría y la lista de gastos del rango. Descargar PDF genera el archivo y abre la hoja para compartirlo."
+    },
+    {
+      "id": "nota-pdf",
+      "x": 2450,
+      "y": -200,
+      "w": 612,
+      "text": "Así sale el PDF (hoja carta, fondo blanco para imprimir): logo y rango arriba, total, tabla por categoría y el detalle de cada gasto con el total al pie. Si hay muchos gastos, la tabla sigue en más páginas."
+    }
   ],
-  "launch": { "view": "canvas" }
+  "launch": {
+    "view": "canvas"
+  }
 }

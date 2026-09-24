@@ -1,0 +1,203 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { padding: 0 8px; height: 17px; font-size: 8.5px; text-align: left; }
+    .num { text-align: right; }
+  </style>
+</helmet>
+<div style="position: relative; width: 612px; height: 792px; overflow: hidden; background: #FFFFFF; color: #1A0E14;">
+
+  <div style="height: 112px; background: #140A10; display: flex; align-items: center; gap: 16px; padding: 0 36px;">
+    <img src="logo-tatuaje.jpg" alt="Du Duu Loop" style="width: 80px; height: 80px; flex: 0 0 auto;">
+    <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 5px;">
+      <div style="font-size: 9px; font-weight: 700; letter-spacing: 1.6px; color: {{accent}};">DU DUU LOOP · CONTROL DE GASTOS</div>
+      <div style="font-size: 22px; font-weight: 700; color: #FFFFFF;">Reporte de gastos</div>
+    </div>
+    <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+      <div style="font-size: 7.5px; font-weight: 700; letter-spacing: 1.2px; color: #9B7887;">PERIODO</div>
+      <div style="font-size: 11px; font-weight: 700; color: #FFF0F5;">{{rango}}</div>
+      <div style="font-size: 8px; color: #9B7887; margin-top: 3px;">Generado el {{generado}}</div>
+    </div>
+  </div>
+  <div style="height: 4px; background: {{accent}};"></div>
+
+  <div style="padding: 20px 36px 0; display: flex; flex-direction: column; gap: 18px;">
+
+    <div style="display: flex; align-items: stretch; gap: 14px;">
+      <div style="flex: 0 0 200px; padding: 12px 16px; border-radius: 8px; background: {{accent}}; color: #FFFFFF; display: flex; flex-direction: column; gap: 3px;">
+        <div style="font-size: 7.5px; font-weight: 700; letter-spacing: 1.3px; color: #2B0611;">TOTAL DEL PERIODO</div>
+        <div style="font-size: 24px; font-weight: 700;">{{totalText}}</div>
+        <div style="font-size: 8.5px; font-weight: 700; color: #3D0A1B;">{{countText}}</div>
+      </div>
+      <div style="flex: 1 1 auto; border: 1px solid #F1D5E0; border-radius: 8px; overflow: hidden;">
+        <table>
+          <tr style="background: #FFF0F5;">
+            <th style="color: #8E3A5A;">POR CATEGORÍA</th><th class="num" style="color: #8E3A5A;">Gastos</th><th class="num" style="color: #8E3A5A;">Monto</th><th class="num" style="color: #8E3A5A;">%</th>
+          </tr>
+          <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+            <tr style="border-top: 1px solid #F6E3EA;">
+              <td style="font-weight: 700;">{{c.name}}</td><td class="num">{{c.count}}</td><td class="num" style="font-weight: 700;">{{c.monto}}</td><td class="num" style="color: #7A5A68;">{{c.pct}}</td>
+            </tr>
+          </sc-for>
+        </table>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 7px;">
+      <div style="font-size: 9px; font-weight: 700; letter-spacing: 1.3px; color: #8E3A5A;">DETALLE DE GASTOS</div>
+      <table>
+        <tr style="background: {{accent}}; color: #FFFFFF;">
+          <th style="width: 70px;">Fecha</th><th style="width: 92px;">Categoría</th><th>Nota</th><th class="num" style="width: 80px;">Monto</th>
+        </tr>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+          <tr style="background: {{r.bg}};">
+            <td style="color: #5A3A48;">{{r.fecha}}</td><td>{{r.cat}}</td><td>{{r.nota}}</td><td class="num" style="font-weight: 700;">{{r.monto}}</td>
+          </tr>
+        </sc-for>
+        <tr style="border-top: 2px solid #1A0E14;">
+          <td></td><td></td><td style="font-weight: 700; text-align: right; height: 22px;">Total</td><td class="num" style="font-weight: 700; font-size: 10px;">{{totalText}}</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 36px; right: 36px; bottom: 20px; display: flex; justify-content: space-between; border-top: 1px solid #F1D5E0; padding-top: 7px; font-size: 7.5px; color: #9B7887;">
+    <span>Du Duu Loop · Reporte de gastos · {{rango}}</span>
+    <span>Página 1 de 1</span>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#FF2E74","options":["#FF2E74","#E0125C","#FF7AA8","#C9246B"]},"$preview":{"width":612,"height":792}}'>
+var ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+var HOY = '2026-09-14';
+
+var CATS = {
+  merc: { name: 'Mercancía', d1: 'M9.5 10h5v10.5h-5z', d2: 'M10.6 3.9l3-1.1v7.2h-3z' },
+  insumos: { name: 'Insumos', d1: 'M9.4 3.6h5.2v3H9.4z', d2: 'M8.4 6.6h7.2l.9 13.8H7.5z' },
+  nomina: { name: 'Nóminas', d1: 'M3.4 6.6h17.2v10.8H3.4z', d2: 'M12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 1 0 0-5.2M6.6 12h.01M17.4 12h.01' },
+  renta: { name: 'Renta', d1: 'M4.6 9.6h14.8V20H4.6z', d2: 'M3 9.6l2-5.6h14l2 5.6' },
+  eventos: { name: 'Eventos', d1: 'M4.2 6.4h15.6v13.2H4.2z', d2: 'M4.2 10.4h15.6M8.4 3.8v3.6M15.6 3.8v3.6' },
+  otros: { name: 'Otros', d1: 'M4.6 4.6h7.6l7.8 7.8-7.6 7.6-7.8-7.8z', d2: 'M8.7 8.7h.01' }
+};
+
+var ORDEN = ['merc', 'insumos', 'nomina', 'renta', 'eventos', 'otros'];
+
+var DATA = [
+  ['2026-09-14', 'merc', 'Labiales Ruby Rose x12', 1840],
+  ['2026-09-14', 'insumos', 'Bolsas y papel de regalo', 320],
+  ['2026-09-14', 'otros', 'Alcohol y algodón', 210],
+  ['2026-09-13', 'eventos', 'Stand en bazar del centro', 450],
+  ['2026-09-13', 'merc', 'Base Maybelline x6', 1290],
+  ['2026-09-11', 'merc', 'Paletas de sombras x8', 2160],
+  ['2026-09-11', 'insumos', 'Aplicadores desechables', 145],
+  ['2026-09-10', 'nomina', 'Quincena Ana', 3200],
+  ['2026-09-08', 'insumos', 'Espejos y exhibidores', 380],
+  ['2026-09-08', 'merc', 'Set de brochas x10', 1450],
+  ['2026-09-05', 'renta', 'Renta local septiembre', 6500],
+  ['2026-09-05', 'merc', 'Rímel voluminizador x6', 1680],
+  ['2026-09-03', 'insumos', 'Toallitas desmaquillantes', 290],
+  ['2026-09-03', 'otros', 'Luz y agua', 740],
+  ['2026-09-01', 'merc', 'Pedido mayoreo skincare', 3250],
+  ['2026-09-01', 'eventos', 'Renta de mesa para expo', 600],
+  ['2026-08-29', 'merc', 'Glosses x20', 1980],
+  ['2026-08-27', 'insumos', 'Cajas y etiquetas', 480],
+  ['2026-08-25', 'nomina', 'Quincena Ana', 3200],
+  ['2026-08-22', 'merc', 'Delineadores x15', 1120],
+  ['2026-08-20', 'otros', 'Mantenimiento de vitrina', 850],
+  ['2026-08-15', 'merc', 'Pedido mayoreo labiales', 4200],
+  ['2026-08-12', 'eventos', 'Bazar de temporada', 410],
+  ['2026-08-10', 'renta', 'Renta local agosto', 6500],
+  ['2026-08-06', 'insumos', 'Bolsas y moños', 620],
+  ['2026-08-03', 'merc', 'Set brochas premium', 2340],
+  ['2026-08-01', 'nomina', 'Quincena Ana', 3200],
+  ['2026-07-28', 'merc', 'Pedido mayoreo sombras', 2600],
+  ['2026-07-20', 'renta', 'Renta local julio', 6500],
+  ['2026-07-15', 'nomina', 'Quincena Ana', 3200],
+  ['2026-07-08', 'eventos', 'Feria de emprendedoras', 450],
+  ['2026-07-02', 'merc', 'Rubores y iluminadores', 1890],
+  ['2026-06-25', 'merc', 'Pedido mayoreo skincare', 3100],
+  ['2026-06-12', 'renta', 'Renta local junio', 6500],
+  ['2026-06-05', 'insumos', 'Consumibles del mes', 470],
+  ['2026-05-20', 'merc', 'Pedido mayoreo labiales', 2750],
+  ['2026-05-10', 'renta', 'Renta local mayo', 6500],
+  ['2026-04-18', 'merc', 'Paletas y brochas', 2400],
+  ['2026-04-09', 'renta', 'Renta local abril', 6500]
+];
+
+function money(n) {
+  var s = String(Math.round(n));
+  var out = '';
+  var c = 0;
+  for (var i = s.length - 1; i >= 0; i--) {
+    out = s.charAt(i) + out;
+    c++;
+    if (c % 3 === 0 && i > 0) out = ',' + out;
+  }
+  return '$' + out;
+}
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function iso(y, m, d) {
+  var t = new Date(Date.UTC(y, m, d));
+  return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
+}
+
+function prettyDate(s) {
+  var p = s.split('-');
+  return Number(p[2]) + ' ' + ABR[Number(p[1]) - 1] + ' ' + p[0];
+}
+
+function shortDate(s) {
+  var p = s.split('-');
+  return Number(p[2]) + ' ' + ABR[Number(p[1]) - 1];
+}
+
+var DESDE = '2026-09-01';
+var HASTA = HOY;
+
+class Component extends DCLogic {
+  renderVals() {
+    var accent = this.props.accent || '#FF2E74';
+    var items = DATA.filter(function (r) { return r[0] >= DESDE && r[0] <= HASTA; })
+      .sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0; });
+    var total = 0;
+    var porCat = {};
+    items.forEach(function (r) {
+      total += r[3];
+      if (!porCat[r[1]]) porCat[r[1]] = { cents: 0, count: 0 };
+      porCat[r[1]].cents += r[3];
+      porCat[r[1]].count += 1;
+    });
+    var cats = ORDEN.filter(function (id) { return porCat[id]; }).map(function (id) {
+      var v = porCat[id];
+      return { name: CATS[id].name, count: String(v.count), monto: money(v.cents), pct: Math.round((v.cents / total) * 100) + '%' };
+    });
+    var rows = items.map(function (r, i) {
+      return { fecha: prettyDate(r[0]), cat: CATS[r[1]].name, nota: r[2], monto: money(r[3]), bg: i % 2 ? '#FFF6F9' : '#FFFFFF' };
+    });
+    return {
+      accent: accent,
+      rango: prettyDate(DESDE) + ' – ' + prettyDate(HASTA),
+      generado: prettyDate(HOY),
+      totalText: money(total),
+      countText: items.length + ' gastos registrados',
+      cats: cats,
+      rows: rows
+    };
+  }
+}
+</script>
+</body>
+</html>

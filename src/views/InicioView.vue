@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import Breakdown from '@/components/Breakdown.vue'
 import ExpenseList from '@/components/ExpenseList.vue'
 import HeroLogo from '@/components/HeroLogo.vue'
@@ -132,6 +133,16 @@ onUnmounted(() => {
     <div class="no-scrollbar h-full overflow-y-auto pb-[130px]">
       <div class="relative">
         <HeroLogo />
+        <RouterLink
+          to="/reporte"
+          aria-label="Generar reporte"
+          class="absolute left-4 top-3 z-10 flex size-10 items-center justify-center rounded-[14px] border-2 border-line-2 bg-[#1F1017]/70 text-muted backdrop-blur-sm hover:text-muted"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" />
+            <path d="M13.5 3.5v5h5M9 13h6M9 16.5h4" />
+          </svg>
+        </RouterLink>
         <button
           type="button"
           aria-label="Cerrar sesión"

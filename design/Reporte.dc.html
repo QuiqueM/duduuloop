@@ -1,0 +1,302 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Bagel+Fat+One&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; color-scheme: dark; }
+    input { font-family: inherit; }
+    button { font-family: inherit; }
+    .ddl-scroll { scrollbar-width: none; }
+    .ddl-scroll::-webkit-scrollbar { display: none; }
+  </style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #140A10; color: #FFF0F5; display: flex; flex-direction: column;">
+
+  <div style="flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 54px 20px 0;">
+    <div style="flex: 0 0 auto; width: 42px; height: 42px; border-radius: 15px; background: #1F1017; border: 2.5px solid #33202A; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"></path></svg>
+    </div>
+    <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 24px; line-height: 1; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Reporte</div>
+  </div>
+
+  <div class="ddl-scroll" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 24px 20px 24px; display: flex; flex-direction: column; gap: 22px;">
+
+    <div style="display: flex; flex-direction: column; gap: 9px;">
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 9px;">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">DESDE</div>
+          <input type="date" value="{{desde}}" max="{{hasta}}" onChange="{{setDesde}}" style="width: 100%; height: 48px; padding: 0 12px; border-radius: 15px; background: #1D1018; border: 2.5px solid #33202A; color: #FFE4EE; font-size: 13.5px; font-weight: 700; outline: none;">
+        </div>
+        <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 9px;">
+          <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">HASTA</div>
+          <input type="date" value="{{hasta}}" min="{{desde}}" max="{{hoy}}" onChange="{{setHasta}}" style="width: 100%; height: 48px; padding: 0 12px; border-radius: 15px; background: #1D1018; border: 2.5px solid #33202A; color: #FFE4EE; font-size: 13.5px; font-weight: 700; outline: none;">
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; margin-top: 3px;">
+        <sc-for list="{{presets}}" as="p" hint-placeholder-count="3">
+          <button onClick="{{p.pick}}" style="flex: 1 1 0; height: 40px; border-radius: 14px; cursor: pointer; font-size: 12.5px; font-weight: 800; background: {{p.bg}}; color: {{p.fg}}; border: 2.5px solid {{p.bd}}; box-shadow: {{p.sh}};">{{p.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="position: relative; flex: 0 0 auto; padding: 17px 20px; border-radius: 26px; background: {{accent}}; border: 3px solid #000000; box-shadow: 6px 6px 0 #000000; overflow: hidden;">
+      <svg width="120" height="120" viewBox="0 0 24 24" fill="#000000" style="position: absolute; right: -26px; top: -22px; opacity: 0.13;"><path d="M12 20.6S3.4 15.2 3.4 9.4A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.2c0 5.8-8.6 11.2-8.6 11.2z"></path></svg>
+      <div style="position: relative; font-size: 10.5px; font-weight: 800; letter-spacing: 1.7px; color: #2B0611;">TOTAL DEL REPORTE</div>
+      <div style="position: relative; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 40px; line-height: 1.16; color: #FFFFFF; text-shadow: 3px 3px 0 #000000; margin-top: 5px;">{{totalText}}</div>
+      <div style="position: relative; font-size: 12.5px; font-weight: 700; color: #3D0A1B; margin-top: 3px;">{{countText}} · {{rangeText}}</div>
+    </div>
+
+    <sc-if value="{{vacio}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 20px;">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4A2A36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"></path><path d="M13.5 3.5v5h5"></path></svg>
+        <div style="font-size: 15px; font-weight: 800; color: #B8909F;">No hay gastos entre esas fechas</div>
+        <div style="font-size: 12.5px; font-weight: 600; color: #7A5A68; text-align: center; max-width: 230px; text-wrap: pretty;">Amplía el rango o elige uno de los atajos de arriba.</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{hay}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A;">POR CATEGORÍA</div>
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="{{b.d1}}"></path><path d="{{b.d2}}"></path></svg>
+              <div style="flex: 1 1 auto; font-size: 13.5px; font-weight: 700; color: #FFF0F5;">{{b.name}}</div>
+              <div style="flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #9B7887;">{{b.count}}</div>
+              <div style="flex: 0 0 auto; font-size: 14px; font-weight: 800; color: #FFFFFF; min-width: 66px; text-align: right;">{{b.monto}}</div>
+            </div>
+            <div style="height: 10px; border-radius: 5px; background: #261520; overflow: hidden;">
+              <div style="height: 10px; border-radius: 5px; background: {{accent}}; width: {{b.w}};"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; border-top: 2px solid #2A1620; padding-top: 16px;">
+        <div style="font-size: 10px; font-weight: 800; letter-spacing: 1.8px; color: #8E6C7A; margin-bottom: 4px;">DETALLE</div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 19px; background: #1D1018; border: 2px solid #2E1A23;">
+            <div style="flex: 0 0 auto; width: 38px; height: 38px; border-radius: 13px; background: #2A1520; border: 2px solid #3A2029; display: flex; align-items: center; justify-content: center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.d1}}"></path><path d="{{r.d2}}"></path></svg>
+            </div>
+            <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px;">
+              <div style="font-size: 14.5px; font-weight: 700; color: #FFF0F5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{r.nota}}</div>
+              <div style="font-size: 11.5px; font-weight: 600; color: #9B7887;">{{r.meta}}</div>
+            </div>
+            <div style="flex: 0 0 auto; font-size: 15px; font-weight: 800; color: #FFFFFF;">{{r.monto}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+  </div>
+
+  <div style="flex: 0 0 auto; padding: 14px 20px 28px; border-top: 2px solid #1F1017;">
+    <button onClick="{{descargar}}" style="width: 100%; height: 58px; border-radius: 20px; background: {{accent}}; border: 3px solid #000000; box-shadow: 5px 5px 0 #000000; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; opacity: {{btnOpacity}};">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14"></path></svg>
+      <span style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 19px; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Descargar PDF</span>
+    </button>
+  </div>
+
+  <sc-if value="{{listo}}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(10, 4, 8, 0.82); display: flex; align-items: center; justify-content: center; padding: 28px;">
+      <div style="width: 100%; padding: 26px 22px 22px; border-radius: 28px; background: #1D1018; border: 3px solid #000000; box-shadow: 7px 7px 0 {{accent}}; display: flex; flex-direction: column; align-items: center; gap: 10px;">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z"></path><path d="M13.5 3.5v5h5M9 14.5l2 2 4-4.5"></path></svg>
+        <div style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 25px; color: #FFFFFF; text-shadow: 2px 2px 0 #000000; text-align: center;">Reporte listo</div>
+        <div style="font-size: 14px; font-weight: 700; color: #C79FB0; text-align: center; text-wrap: pretty;">{{resumen}}</div>
+        <div style="width: 100%; margin-top: 4px; display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 15px; background: #140A10; border: 2px solid #33202A;">
+          <div style="flex: 0 0 auto; padding: 4px 6px; border-radius: 6px; background: {{accent}}; color: #FFFFFF; font-size: 9.5px; font-weight: 800; letter-spacing: 0.6px; border: 2px solid #000000;">PDF</div>
+          <div style="flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 700; color: #FFE4EE; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{archivo}}</div>
+        </div>
+        <button onClick="{{cerrar}}" style="margin-top: 8px; width: 100%; height: 52px; border-radius: 18px; background: {{accent}}; border: 3px solid #000000; cursor: pointer; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 17px; color: #FFFFFF; text-shadow: 2px 2px 0 #000000;">Compartir</button>
+        <button onClick="{{cerrar}}" style="width: 100%; height: 44px; border: none; background: transparent; cursor: pointer; font-size: 13.5px; font-weight: 800; color: #9B7887;">Listo</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#FF2E74","options":["#FF2E74","#E0125C","#FF7AA8","#C9246B"]},"$preview":{"width":390,"height":844}}'>
+var ABR = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+var HOY = '2026-09-14';
+
+var CATS = {
+  merc: { name: 'Mercancía', d1: 'M9.5 10h5v10.5h-5z', d2: 'M10.6 3.9l3-1.1v7.2h-3z' },
+  insumos: { name: 'Insumos', d1: 'M9.4 3.6h5.2v3H9.4z', d2: 'M8.4 6.6h7.2l.9 13.8H7.5z' },
+  nomina: { name: 'Nóminas', d1: 'M3.4 6.6h17.2v10.8H3.4z', d2: 'M12 9.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 1 0 0-5.2M6.6 12h.01M17.4 12h.01' },
+  renta: { name: 'Renta', d1: 'M4.6 9.6h14.8V20H4.6z', d2: 'M3 9.6l2-5.6h14l2 5.6' },
+  eventos: { name: 'Eventos', d1: 'M4.2 6.4h15.6v13.2H4.2z', d2: 'M4.2 10.4h15.6M8.4 3.8v3.6M15.6 3.8v3.6' },
+  otros: { name: 'Otros', d1: 'M4.6 4.6h7.6l7.8 7.8-7.6 7.6-7.8-7.8z', d2: 'M8.7 8.7h.01' }
+};
+
+var ORDEN = ['merc', 'insumos', 'nomina', 'renta', 'eventos', 'otros'];
+
+var DATA = [
+  ['2026-09-14', 'merc', 'Labiales Ruby Rose x12', 1840],
+  ['2026-09-14', 'insumos', 'Bolsas y papel de regalo', 320],
+  ['2026-09-14', 'otros', 'Alcohol y algodón', 210],
+  ['2026-09-13', 'eventos', 'Stand en bazar del centro', 450],
+  ['2026-09-13', 'merc', 'Base Maybelline x6', 1290],
+  ['2026-09-11', 'merc', 'Paletas de sombras x8', 2160],
+  ['2026-09-11', 'insumos', 'Aplicadores desechables', 145],
+  ['2026-09-10', 'nomina', 'Quincena Ana', 3200],
+  ['2026-09-08', 'insumos', 'Espejos y exhibidores', 380],
+  ['2026-09-08', 'merc', 'Set de brochas x10', 1450],
+  ['2026-09-05', 'renta', 'Renta local septiembre', 6500],
+  ['2026-09-05', 'merc', 'Rímel voluminizador x6', 1680],
+  ['2026-09-03', 'insumos', 'Toallitas desmaquillantes', 290],
+  ['2026-09-03', 'otros', 'Luz y agua', 740],
+  ['2026-09-01', 'merc', 'Pedido mayoreo skincare', 3250],
+  ['2026-09-01', 'eventos', 'Renta de mesa para expo', 600],
+  ['2026-08-29', 'merc', 'Glosses x20', 1980],
+  ['2026-08-27', 'insumos', 'Cajas y etiquetas', 480],
+  ['2026-08-25', 'nomina', 'Quincena Ana', 3200],
+  ['2026-08-22', 'merc', 'Delineadores x15', 1120],
+  ['2026-08-20', 'otros', 'Mantenimiento de vitrina', 850],
+  ['2026-08-15', 'merc', 'Pedido mayoreo labiales', 4200],
+  ['2026-08-12', 'eventos', 'Bazar de temporada', 410],
+  ['2026-08-10', 'renta', 'Renta local agosto', 6500],
+  ['2026-08-06', 'insumos', 'Bolsas y moños', 620],
+  ['2026-08-03', 'merc', 'Set brochas premium', 2340],
+  ['2026-08-01', 'nomina', 'Quincena Ana', 3200],
+  ['2026-07-28', 'merc', 'Pedido mayoreo sombras', 2600],
+  ['2026-07-20', 'renta', 'Renta local julio', 6500],
+  ['2026-07-15', 'nomina', 'Quincena Ana', 3200],
+  ['2026-07-08', 'eventos', 'Feria de emprendedoras', 450],
+  ['2026-07-02', 'merc', 'Rubores y iluminadores', 1890],
+  ['2026-06-25', 'merc', 'Pedido mayoreo skincare', 3100],
+  ['2026-06-12', 'renta', 'Renta local junio', 6500],
+  ['2026-06-05', 'insumos', 'Consumibles del mes', 470],
+  ['2026-05-20', 'merc', 'Pedido mayoreo labiales', 2750],
+  ['2026-05-10', 'renta', 'Renta local mayo', 6500],
+  ['2026-04-18', 'merc', 'Paletas y brochas', 2400],
+  ['2026-04-09', 'renta', 'Renta local abril', 6500]
+];
+
+function money(n) {
+  var s = String(Math.round(n));
+  var out = '';
+  var c = 0;
+  for (var i = s.length - 1; i >= 0; i--) {
+    out = s.charAt(i) + out;
+    c++;
+    if (c % 3 === 0 && i > 0) out = ',' + out;
+  }
+  return '$' + out;
+}
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+function iso(y, m, d) {
+  var t = new Date(Date.UTC(y, m, d));
+  return t.getUTCFullYear() + '-' + pad(t.getUTCMonth() + 1) + '-' + pad(t.getUTCDate());
+}
+
+function prettyDate(s) {
+  var p = s.split('-');
+  return Number(p[2]) + ' ' + ABR[Number(p[1]) - 1] + ' ' + p[0];
+}
+
+function shortDate(s) {
+  var p = s.split('-');
+  return Number(p[2]) + ' ' + ABR[Number(p[1]) - 1];
+}
+
+var Y = 2026, M = 8;
+var PRESETS = [
+  { id: 'mes', label: 'Este mes', desde: iso(Y, M, 1), hasta: HOY },
+  { id: 'pasado', label: 'Mes pasado', desde: iso(Y, M - 1, 1), hasta: iso(Y, M, 0) },
+  { id: 'anio', label: 'Este año', desde: iso(Y, 0, 1), hasta: HOY }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { desde: PRESETS[0].desde, hasta: PRESETS[0].hasta, listo: false };
+  }
+
+  renderVals() {
+    var self = this;
+    var accent = this.props.accent || '#FF2E74';
+    var st = this.state;
+
+    var items = DATA.filter(function (r) { return r[0] >= st.desde && r[0] <= st.hasta; });
+    var total = 0;
+    var porCat = {};
+    items.forEach(function (r) {
+      total += r[3];
+      if (!porCat[r[1]]) porCat[r[1]] = { cents: 0, count: 0 };
+      porCat[r[1]].cents += r[3];
+      porCat[r[1]].count += 1;
+    });
+
+    var max = 0;
+    ORDEN.forEach(function (id) { if (porCat[id] && porCat[id].cents > max) max = porCat[id].cents; });
+
+    var bars = ORDEN.filter(function (id) { return porCat[id]; }).map(function (id) {
+      var c = CATS[id];
+      var v = porCat[id];
+      return {
+        name: c.name,
+        d1: c.d1,
+        d2: c.d2,
+        count: v.count === 1 ? '1 gasto' : v.count + ' gastos',
+        monto: money(v.cents),
+        w: Math.max(4, Math.round((v.cents / max) * 100)) + '%'
+      };
+    });
+
+    var rows = items.map(function (r) {
+      var c = CATS[r[1]];
+      return { nota: r[2], meta: c.name + ' · ' + shortDate(r[0]), monto: money(r[3]), d1: c.d1, d2: c.d2 };
+    });
+
+    var presets = PRESETS.map(function (p) {
+      var on = st.desde === p.desde && st.hasta === p.hasta;
+      return {
+        label: p.label,
+        bg: on ? '#FFE9F1' : '#1D1018',
+        fg: on ? '#16070D' : '#9B7887',
+        bd: on ? '#000000' : '#33202A',
+        sh: on ? '3px 3px 0 ' + accent : 'none',
+        pick: function () { self.setState({ desde: p.desde, hasta: p.hasta }); }
+      };
+    });
+
+    var n = items.length;
+    var rango = prettyDate(st.desde) + ' – ' + prettyDate(st.hasta);
+
+    return {
+      accent: accent,
+      hoy: HOY,
+      desde: st.desde,
+      hasta: st.hasta,
+      presets: presets,
+      totalText: money(total),
+      countText: n === 0 ? 'Sin gastos' : n === 1 ? '1 gasto' : n + ' gastos',
+      rangeText: shortDate(st.desde) + ' – ' + shortDate(st.hasta),
+      vacio: n === 0,
+      hay: n > 0,
+      bars: bars,
+      rows: rows,
+      btnOpacity: n === 0 ? '0.45' : '1',
+      listo: st.listo,
+      resumen: money(total) + ' · ' + (n === 1 ? '1 gasto' : n + ' gastos') + ' · ' + rango,
+      archivo: 'reporte-gastos-' + st.desde + '_' + st.hasta + '.pdf',
+      setDesde: function (e) { self.setState({ desde: e.target.value }); },
+      setHasta: function (e) { self.setState({ hasta: e.target.value }); },
+      descargar: function () { if (n > 0) self.setState({ listo: true }); },
+      cerrar: function () { self.setState({ listo: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>
