@@ -45,6 +45,20 @@
   input::placeholder {
     color: #6e5060;
   }
+
+  /* iOS le da a los campos de fecha un ancho minimo propio que ignora
+     width/min-width: dos lado a lado se enciman y la pantalla crece a lo
+     ancho. Sin la apariencia nativa ya respetan el ancho del contenedor. */
+  input[type='date'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+  }
+
+  input[type='date']::-webkit-date-and-time-value {
+    text-align: left;
+  }
 }
 
 /* Borde negro grueso + sombra solida desplazada: el look sticker de la marca. */

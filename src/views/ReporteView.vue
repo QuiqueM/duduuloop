@@ -95,7 +95,7 @@ async function descargar() {
       <h1 class="text-sticker m-0 font-display text-[24px] leading-none text-white">Reporte</h1>
     </header>
 
-    <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-[22px] overflow-y-auto pb-6 pt-6">
+    <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-[22px] overflow-x-hidden overflow-y-auto pb-6 pt-6">
       <div class="flex flex-col gap-2.5 px-5">
         <div class="flex gap-2.5">
           <div class="flex min-w-0 flex-1 flex-col gap-2.5">
