@@ -14,7 +14,7 @@ const attrs = computed(() =>
   <component
     :is="tag"
     v-bind="attrs"
-    class="sticker flex h-[58px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-[20px] bg-neon transition-opacity"
+    class="sticker flex h-[58px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-accent text-on-accent transition-opacity"
     :class="disabled ? 'opacity-45' : ''"
   >
     <slot />

@@ -13,25 +13,22 @@ const footer = computed(() => (props.detail ? `${countText.value} · ${props.det
 </script>
 
 <template>
-  <section
-    class="sticker-lg relative mx-5 mt-1.5 shrink-0 overflow-hidden rounded-[26px] bg-neon px-5 py-[17px]"
-  >
+  <section class="relative mx-5 shrink-0 overflow-hidden rounded-[24px] bg-chip px-5 py-[18px]">
     <svg
-      class="absolute -right-7 -top-6 opacity-[0.13]"
-      width="120"
-      height="120"
-      viewBox="0 0 24 24"
-      fill="#000"
+      class="absolute -right-[34px] -top-3.5"
+      width="150"
+      height="54"
+      viewBox="0 0 96 34"
       aria-hidden="true"
     >
-      <path d="M12 20.6S3.4 15.2 3.4 9.4A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.2c0 5.8-8.6 11.2-8.6 11.2z" />
+      <ellipse cx="48" cy="17" rx="42" ry="11" fill="none" stroke="var(--color-halo)" stroke-width="5" />
     </svg>
-    <p class="relative m-0 text-[10.5px] font-extrabold tracking-[1.7px] text-[#2B0611]">
+    <p class="relative m-0 text-[10.5px] font-bold tracking-[2px] text-halo">
       {{ label ?? 'TOTAL DEL PERIODO' }}
     </p>
-    <p class="text-sticker-lg relative m-0 mt-[5px] font-display text-[44px] leading-[1.16] text-white">
+    <p class="relative m-0 mt-1.5 font-display text-[46px] font-extrabold leading-[1.08] tracking-[-1.5px] text-bg">
       {{ formatMoney(total) }}
     </p>
-    <p class="relative m-0 mt-[3px] text-[12.5px] font-bold text-[#3D0A1B]">{{ footer }}</p>
+    <p class="relative m-0 mt-1 text-[12.5px] font-medium text-on-dark">{{ footer }}</p>
   </section>
 </template>

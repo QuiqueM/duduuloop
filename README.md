@@ -1,4 +1,4 @@
-# Gastos Du Duu Loop
+# Gastos bendita gula
 
 App móvil (PWA) para llevar el control de gastos de la tienda: fecha, categoría,
 nota y monto, con filtros por día, semana, mes y año.
