@@ -61,11 +61,11 @@ function cancel() {
 </script>
 
 <template>
-  <div class="relative rounded-[19px]">
+  <div class="relative rounded-[18px]">
     <button
       type="button"
       aria-label="Borrar gasto"
-      class="absolute right-3 top-1/2 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[2.5px] border-black bg-[#E11D48] text-white shadow-[3px_3px_0_#000]"
+      class="absolute right-2.5 top-1/2 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-none bg-danger text-on-accent"
       @click="emit('delete')"
     >
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -75,7 +75,7 @@ function cancel() {
     </button>
 
     <article
-      class="relative flex touch-pan-y items-center gap-3 rounded-[19px] border-2 border-line bg-surface px-3.5 py-3"
+      class="relative flex touch-pan-y items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-surface px-3.5 py-3"
       :style="{
         transform: `translateX(${tx}px)`,
         transition: dragging ? 'none' : 'transform .18s ease',
@@ -86,19 +86,19 @@ function cancel() {
       @pointercancel="cancel"
     >
       <div
-        class="flex size-[38px] shrink-0 items-center justify-center rounded-[13px] border-2 border-[#3A2029] bg-surface-2 text-neon"
+        class="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-tint text-accent"
       >
         <CategoryIcon :cat="cat" />
       </div>
       <div class="flex min-w-0 flex-1 flex-col gap-[3px]">
-        <p class="m-0 truncate text-[14.5px] font-bold text-paper">
+        <p class="m-0 truncate text-[14.5px] font-semibold text-fg">
           {{ expense.note || cat.name }}
         </p>
-        <p class="m-0 text-[11.5px] font-semibold text-muted">
+        <p class="m-0 text-[12px] font-medium text-muted">
           {{ cat.name }} · {{ shortDate(expense.spent_on) }}
         </p>
       </div>
-      <p class="m-0 shrink-0 text-[15px] font-extrabold text-white">
+      <p class="m-0 shrink-0 font-display text-[16px] font-bold tracking-[-0.3px] text-fg">
         {{ formatMoney(expense.amount_cents) }}
       </p>
     </article>

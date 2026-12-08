@@ -1,49 +1,54 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #140a10;
-  --color-surface: #1d1018;
-  --color-surface-2: #2a1520;
-  --color-line: #2e1a23;
-  --color-line-2: #33202a;
-  --color-neon: #ff2e74;
-  --color-neon-dim: #5e2338;
-  --color-cream: #ffe9f1;
-  --color-paper: #fff0f5;
-  --color-muted: #9b7887;
-  --color-muted-2: #8e6c7a;
-  --color-on-neon: #16070d;
-  --color-track: #261520;
+  /* Marca bendita gula: crema, tinta, rojo de "gula.", aureola amarilla y verde. */
+  --color-bg: #faf5ec;
+  --color-surface: #ffffff;
+  --color-tint: #fdebe4;
+  --color-line: #eee5d8;
+  --color-line-2: #e6dccd;
+  --color-accent: #e2483a;
+  --color-accent-soft: #f2cfc4;
+  --color-chip: #1e1b19;
+  --color-fg: #1e1b19;
+  --color-fg-2: #4a433d;
+  --color-muted: #6b625a;
+  --color-on-accent: #ffffff;
+  --color-on-dark: #cfc5b8;
+  --color-track: #f3ece1;
+  --color-halo: #ffc23d;
+  --color-label: #1f6b52;
+  --color-danger: #c8372b;
 
-  --font-display: 'Bagel Fat One', 'Arial Black', sans-serif;
-  --font-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'DM Sans Variable', Helvetica, sans-serif;
+  --font-sans: 'DM Sans Variable', 'Helvetica Neue', Arial, sans-serif;
 }
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color-scheme: dark;
+    background: var(--color-bg);
+    color-scheme: light;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-paper);
+    background: var(--color-bg);
+    color: var(--color-fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overscroll-behavior-y: none;
   }
 
   a {
-    color: var(--color-neon);
+    color: var(--color-accent);
     text-decoration: none;
   }
 
   a:hover {
-    color: #ff7aa8;
+    color: #b8362a;
   }
 
   input::placeholder {
-    color: #6e5060;
+    color: #9a9087;
   }
 
   /* iOS le da a los campos de fecha un ancho minimo propio que ignora
@@ -61,10 +66,10 @@
   }
 }
 
-/* Borde negro grueso + sombra solida desplazada: el look sticker de la marca. */
+/* Borde y sombra solida en tinta: el boton principal de la marca. */
 @utility sticker {
-  border: 3px solid #000;
-  box-shadow: 5px 5px 0 #000;
+  border: 2px solid var(--color-fg);
+  box-shadow: 3px 4px 0 var(--color-fg);
 }
 
 @utility no-scrollbar {
@@ -75,28 +80,7 @@
   }
 }
 
-/* El texto de titulo del diseno lleva contorno negro desplazado. */
-@utility text-sticker {
-  text-shadow: 2px 2px 0 #000;
-}
-
-@utility text-sticker-lg {
-  text-shadow: 3px 3px 0 #000;
-}
-
 /* Deja libre la barra de gestos cuando corre instalada. */
 @utility pb-safe {
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
-}
-
-/* Desvanece el logo del hero hacia el fondo en vez de cortarlo en cuadro. */
-@utility logo-mask {
-  -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 46%, #000 56%, transparent 100%);
-  mask-image: radial-gradient(ellipse 48% 50% at 50% 46%, #000 56%, transparent 100%);
-}
-
-/* Igual que `sticker` pero con la sombra de 6px de la tarjeta del total. */
-@utility sticker-lg {
-  border: 3px solid #000;
-  box-shadow: 6px 6px 0 #000;
 }

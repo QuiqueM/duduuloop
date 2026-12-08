@@ -136,9 +136,9 @@ onUnmounted(() => {
         <RouterLink
           to="/reporte"
           aria-label="Generar reporte"
-          class="absolute left-4 top-3 z-10 flex size-10 items-center justify-center rounded-[14px] border-2 border-line-2 bg-[#1F1017]/70 text-muted backdrop-blur-sm hover:text-muted"
+          class="absolute left-4 top-3.5 z-10 flex size-11 items-center justify-center rounded-[14px] border-[1.5px] border-line-2 bg-surface text-fg hover:text-fg"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" />
             <path d="M13.5 3.5v5h5M9 13h6M9 16.5h4" />
           </svg>
@@ -146,10 +146,10 @@ onUnmounted(() => {
         <button
           type="button"
           aria-label="Cerrar sesión"
-          class="absolute right-4 top-3 z-10 flex size-10 cursor-pointer items-center justify-center rounded-[14px] border-2 border-line-2 bg-[#1F1017]/70 text-muted backdrop-blur-sm"
+          class="absolute right-4 top-3.5 z-10 flex size-11 cursor-pointer items-center justify-center rounded-[14px] border-[1.5px] border-line-2 bg-surface text-fg"
           @click="salir"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M15 4.5h3.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H15M10 16l-4-4 4-4M6 12h10" />
           </svg>
         </button>
@@ -158,18 +158,18 @@ onUnmounted(() => {
       <TotalCard :total="total" :count="periodItems.length" />
 
       <!-- Fondo solido obligatorio: las filas pasan por debajo al scrollear. -->
-      <div class="sticky top-0 z-10 bg-ink pb-3">
+      <div class="sticky top-0 z-10 bg-bg pb-3">
         <PeriodTabs v-model="scope" />
         <PeriodNav :label="rangeLabel" :can-next="canNext" @prev="go(-1)" @next="go(1)" />
       </div>
 
       <div class="flex items-center justify-between gap-3 px-5 pt-1">
-        <h1 class="m-0 text-[13px] font-extrabold tracking-[0.3px] text-paper">{{ panelTitle }}</h1>
+        <h1 class="m-0 font-display text-[20px] font-extrabold tracking-[-0.5px] text-fg">{{ panelTitle }}</h1>
         <ViewSwitch v-model="view" />
       </div>
 
-      <div class="px-5 pt-4">
-        <p v-if="error" class="m-0 mb-3 text-[12.5px] font-bold text-neon">{{ error }}</p>
+      <div class="px-5 pt-3.5">
+        <p v-if="error" class="m-0 mb-3 text-[12.5px] font-bold text-danger">{{ error }}</p>
         <ExpenseList v-if="view === 'lista'" :items="periodItems" @delete="borrar" />
         <Breakdown v-else :items="periodItems" :all="expenses" :anchor="anchor" :scope="scope" />
       </div>
@@ -177,13 +177,13 @@ onUnmounted(() => {
 
     <div
       v-if="borrado || aviso"
-      class="pointer-events-none absolute inset-x-5 bottom-[104px] z-20 flex items-center justify-between gap-3 rounded-[17px] border-2 border-[#3A2029] bg-surface-2 px-4 py-3 shadow-[0_10px_26px_rgba(0,0,0,0.5)]"
+      class="pointer-events-none absolute inset-x-5 bottom-[104px] z-20 flex min-h-[56px] items-center justify-between gap-3 rounded-[16px] bg-chip py-2 pl-[18px] pr-2 shadow-[0_10px_26px_rgba(30,27,25,0.25)]"
     >
-      <p class="m-0 text-[13px] font-bold text-[#FFE4EE]">{{ aviso ?? 'Gasto eliminado' }}</p>
+      <p class="m-0 text-[13.5px] font-semibold text-bg">{{ aviso ?? 'Gasto eliminado' }}</p>
       <button
         v-if="borrado"
         type="button"
-        class="pointer-events-auto cursor-pointer border-none bg-transparent text-[13px] font-extrabold tracking-[0.3px] text-neon"
+        class="pointer-events-auto h-10 cursor-pointer border-none bg-transparent px-3 text-[13.5px] font-bold text-halo"
         @click="deshacer"
       >
         Deshacer
@@ -192,13 +192,13 @@ onUnmounted(() => {
 
     <div
       class="pb-safe pointer-events-none absolute inset-x-0 bottom-0 px-5 pt-[18px]"
-      style="background: linear-gradient(to top, var(--color-ink) 64%, transparent)"
+      style="background: linear-gradient(to top, var(--color-bg) 64%, transparent)"
     >
       <StickerButton to="/nuevo" class="pointer-events-auto">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true">
           <path d="M12 5.5v13M5.5 12h13" />
         </svg>
-        <span class="text-sticker font-display text-[19px] text-white">Nuevo gasto</span>
+        <span class="font-display text-[19px] font-extrabold tracking-[-0.3px]">Nuevo gasto</span>
       </StickerButton>
     </div>
   </main>

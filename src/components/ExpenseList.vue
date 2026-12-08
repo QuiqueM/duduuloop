@@ -19,13 +19,13 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-2.5">
+  <div class="flex flex-col gap-2">
     <div v-if="items.length === 0" class="flex flex-col items-center gap-2.5 px-5 py-11">
-      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4A2A36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 20.6S3.4 15.2 3.4 9.4A4.9 4.9 0 0 1 12 6.2a4.9 4.9 0 0 1 8.6 3.2c0 5.8-8.6 11.2-8.6 11.2z" />
+      <svg width="64" height="23" viewBox="0 0 96 34" aria-hidden="true">
+        <ellipse cx="48" cy="17" rx="42" ry="11" fill="none" stroke="var(--color-halo)" stroke-width="7" />
       </svg>
-      <p class="m-0 text-[15px] font-extrabold text-[#B8909F]">Sin gastos en este periodo</p>
-      <p class="m-0 max-w-[220px] text-center text-[12.5px] font-semibold text-[#7A5A68] text-pretty">
+      <p class="m-0 font-display text-[18px] font-extrabold text-fg">Sin gastos en este periodo</p>
+      <p class="m-0 max-w-[230px] text-center text-[13px] font-medium text-muted text-pretty">
         Cambia el filtro o registra el primero con el botón de abajo.
       </p>
     </div>

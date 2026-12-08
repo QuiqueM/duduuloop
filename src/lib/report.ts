@@ -7,7 +7,7 @@
  * jsPDF pesa ~350 KB, asi que se carga con import() solo al tocar Descargar.
  */
 
-import logoUrl from '@/assets/logo-tatuaje.jpg'
+import logoUrl from '@/assets/brand-wordmark.png'
 import { CATEGORIES, categoryName, type Category } from './categories'
 import { formatMoney } from './money'
 import { parseDay, prettyDate, todayStamp, toISODate } from './periods'
@@ -81,12 +81,17 @@ export function rangeText(r: Report): string {
   return `${prettyDate(r.desde)} – ${prettyDate(r.hasta)}`
 }
 
-const INK = '#140A10'
-const NEON = '#FF2E74'
-const PAPER = '#FFF0F5'
-const MUTED = '#9B7887'
-const TEXT = '#1A0E14'
-const WINE = '#8E3A5A'
+// Paleta de bendita gula (src/style.css).
+const CREAM = '#FAF5EC'
+const INK = '#1E1B19'
+const RED = '#E2483A'
+const HALO = '#FFC23D'
+const GREEN = '#1F6B52'
+const MUTED = '#6B625A'
+const ON_DARK = '#CFC5B8'
+const LINE = '#E6DCCD'
+/** Proporcion de src/assets/brand-wordmark.png (ancho / alto). */
+const LOGO_RATIO = 600 / 411
 
 async function logoDataUrl(): Promise<string | null> {
   try {
@@ -116,26 +121,33 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
   const M = 36
   const rango = rangeText(r)
 
-  // Encabezado: banda oscura de la marca con el logo.
-  doc.setFillColor(INK)
+  // Encabezado: banda crema con el wordmark, divisor y franja roja.
+  doc.setFillColor(CREAM)
   doc.rect(0, 0, W, 112, 'F')
-  doc.setFillColor(NEON)
+  doc.setFillColor(RED)
   doc.rect(0, 112, W, 4, 'F')
-  if (logo) doc.addImage(logo, 'JPEG', M, 16, 80, 80)
+  const logoH = 62
+  const logoW = logoH * LOGO_RATIO
+  // 'FAST' comprime el PNG dentro del PDF; sin eso jsPDF lo guarda en crudo (~5 MB).
+  if (logo) doc.addImage(logo, 'PNG', M, 25, logoW, logoH, undefined, 'FAST')
+  const tx = M + logoW + 20
+  doc.setDrawColor(LINE)
+  doc.setLineWidth(1)
+  doc.line(tx, 36, tx, 80)
 
   doc.setFont('helvetica', 'bold')
-  doc.setFontSize(9)
-  doc.setTextColor(NEON)
-  doc.text('DU DUU LOOP · CONTROL DE GASTOS', M + 96, 50)
-  doc.setFontSize(22)
-  doc.setTextColor('#FFFFFF')
-  doc.text('Reporte de gastos', M + 96, 76)
+  doc.setFontSize(8)
+  doc.setTextColor(GREEN)
+  doc.text('CONTROL DE GASTOS', tx + 18, 50, { charSpace: 1.2 })
+  doc.setFontSize(20)
+  doc.setTextColor(INK)
+  doc.text('Reporte de gastos', tx + 18, 74)
 
   doc.setFontSize(7.5)
   doc.setTextColor(MUTED)
   doc.text('PERIODO', W - M, 44, { align: 'right' })
   doc.setFontSize(11)
-  doc.setTextColor(PAPER)
+  doc.setTextColor(INK)
   doc.text(rango, W - M, 60, { align: 'right' })
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8)
@@ -144,17 +156,17 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
 
   // Total del periodo.
   const top = 136
-  doc.setFillColor(NEON)
+  doc.setFillColor(INK)
   doc.roundedRect(M, top, 200, 64, 8, 8, 'F')
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(7.5)
-  doc.setTextColor('#2B0611')
+  doc.setTextColor(HALO)
   doc.text('TOTAL DEL PERIODO', M + 16, top + 18)
   doc.setFontSize(24)
   doc.setTextColor('#FFFFFF')
   doc.text(formatMoney(r.total), M + 16, top + 44)
   doc.setFontSize(8.5)
-  doc.setTextColor('#3D0A1B')
+  doc.setTextColor(ON_DARK)
   doc.text(
     r.items.length === 1 ? '1 gasto registrado' : `${r.items.length} gastos registrados`,
     M + 16,
@@ -163,7 +175,7 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
 
   const base = {
     theme: 'plain' as const,
-    styles: { font: 'helvetica', fontSize: 8.5, textColor: TEXT, cellPadding: { top: 4, bottom: 4, left: 8, right: 8 } },
+    styles: { font: 'helvetica', fontSize: 8.5, textColor: INK, cellPadding: { top: 4, bottom: 4, left: 8, right: 8 } },
   }
 
   // Por categoria, a la derecha del total.
@@ -178,17 +190,17 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
       formatMoney(c.cents),
       `${Math.round((c.cents / r.total) * 100)}%`,
     ]),
-    headStyles: { fillColor: PAPER, textColor: WINE, fontStyle: 'bold' },
+    headStyles: { fillColor: CREAM, textColor: GREEN, fontStyle: 'bold' },
     columnStyles: {
       0: { fontStyle: 'bold' },
       1: { halign: 'right' },
       2: { halign: 'right', fontStyle: 'bold' },
-      3: { halign: 'right', textColor: '#7A5A68' },
+      3: { halign: 'right', textColor: MUTED },
     },
     didParseCell: (d) => {
       if (d.section === 'head' && d.column.index > 0) d.cell.styles.halign = 'right'
     },
-    tableLineColor: '#F1D5E0',
+    tableLineColor: LINE,
     tableLineWidth: 1,
   })
 
@@ -197,7 +209,7 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
 
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(9)
-  doc.setTextColor(WINE)
+  doc.setTextColor(GREEN)
   doc.text('DETALLE DE GASTOS', M, y)
 
   // Detalle: sigue en mas hojas si no cabe; el total va solo al final.
@@ -215,11 +227,11 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
     foot: [['', '', 'Total', formatMoney(r.total)]],
     showFoot: 'lastPage',
     showHead: 'everyPage',
-    headStyles: { fillColor: NEON, textColor: '#FFFFFF', fontStyle: 'bold' },
-    alternateRowStyles: { fillColor: '#FFF6F9' },
-    footStyles: { fontStyle: 'bold', fontSize: 10, lineColor: TEXT, lineWidth: { top: 1.5 } },
+    headStyles: { fillColor: RED, textColor: '#FFFFFF', fontStyle: 'bold' },
+    alternateRowStyles: { fillColor: '#FBF6EE' },
+    footStyles: { fontStyle: 'bold', fontSize: 10, lineColor: INK, lineWidth: { top: 1.5 } },
     columnStyles: {
-      0: { cellWidth: 72, textColor: '#5A3A48' },
+      0: { cellWidth: 72, textColor: '#4A433D' },
       1: { cellWidth: 92 },
       3: { cellWidth: 84, halign: 'right', fontStyle: 'bold' },
     },
@@ -233,13 +245,13 @@ export async function renderReportPdf(r: Report): Promise<Blob> {
   const pages = doc.getNumberOfPages()
   for (let p = 1; p <= pages; p++) {
     doc.setPage(p)
-    doc.setDrawColor('#F1D5E0')
+    doc.setDrawColor(LINE)
     doc.setLineWidth(1)
     doc.line(M, H - 34, W - M, H - 34)
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(7.5)
     doc.setTextColor(MUTED)
-    doc.text(`Du Duu Loop · Reporte de gastos · ${rango}`, M, H - 22)
+    doc.text(`bendita gula · Reporte de gastos · ${rango}`, M, H - 22)
     doc.text(`Página ${p} de ${pages}`, W - M, H - 22, { align: 'right' })
   }
 

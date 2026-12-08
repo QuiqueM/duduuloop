@@ -85,50 +85,50 @@ async function descargar() {
       <button
         type="button"
         aria-label="Regresar"
-        class="flex size-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[15px] border-[2.5px] border-line-2 bg-[#1F1017]"
+        class="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] border-line-2 bg-surface text-fg"
         @click="router.back()"
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFD9E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M14.5 5.5 8 12l6.5 6.5" />
         </svg>
       </button>
-      <h1 class="text-sticker m-0 font-display text-[24px] leading-none text-white">Reporte</h1>
+      <h1 class="m-0 font-display text-[28px] font-extrabold leading-none tracking-[-1px] text-fg">Reporte</h1>
     </header>
 
-    <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-[22px] overflow-x-hidden overflow-y-auto pb-6 pt-6">
+    <div class="no-scrollbar flex min-h-0 flex-1 flex-col gap-5 overflow-x-hidden overflow-y-auto pb-6 pt-[22px]">
       <div class="flex flex-col gap-2.5 px-5">
         <div class="flex gap-2.5">
           <div class="flex min-w-0 flex-1 flex-col gap-2.5">
-            <label for="desde" class="text-[10px] font-extrabold tracking-[1.8px] text-muted-2">DESDE</label>
+            <label for="desde" class="text-[10.5px] font-bold tracking-[2px] text-label">DESDE</label>
             <input
               id="desde"
               v-model="desde"
               type="date"
               :max="hasta || hoy"
-              class="h-12 w-full min-w-0 rounded-[15px] border-[2.5px] border-line-2 bg-surface px-3 text-[13.5px] font-bold text-[#FFE4EE] outline-none"
+              class="h-12 w-full min-w-0 rounded-[14px] border-[1.5px] border-line-2 bg-surface px-3 text-[14px] font-semibold text-fg outline-none focus:border-fg"
             />
           </div>
           <div class="flex min-w-0 flex-1 flex-col gap-2.5">
-            <label for="hasta" class="text-[10px] font-extrabold tracking-[1.8px] text-muted-2">HASTA</label>
+            <label for="hasta" class="text-[10.5px] font-bold tracking-[2px] text-label">HASTA</label>
             <input
               id="hasta"
               v-model="hasta"
               type="date"
               :min="desde"
               :max="hoy"
-              class="h-12 w-full min-w-0 rounded-[15px] border-[2.5px] border-line-2 bg-surface px-3 text-[13.5px] font-bold text-[#FFE4EE] outline-none"
+              class="h-12 w-full min-w-0 rounded-[14px] border-[1.5px] border-line-2 bg-surface px-3 text-[14px] font-semibold text-fg outline-none focus:border-fg"
             />
           </div>
         </div>
-        <div class="mt-[3px] flex gap-2">
+        <div class="flex gap-1.5">
           <button
             v-for="p in presets"
             :key="p.label"
             type="button"
-            class="h-10 flex-1 cursor-pointer rounded-[14px] border-[2.5px] text-[12.5px] font-extrabold"
+            class="h-11 flex-1 cursor-pointer rounded-full border-[1.5px] text-[13px] font-bold"
             :class="
               desde === p.desde && hasta === p.hasta
-                ? 'border-black bg-cream text-on-neon shadow-[3px_3px_0_var(--color-neon)]'
+                ? 'border-chip bg-chip text-on-accent shadow-[3px_3px_0_var(--color-accent)]'
                 : 'border-line-2 bg-surface text-muted'
             "
             @click="elegir(p)"
@@ -141,64 +141,63 @@ async function descargar() {
       <TotalCard label="TOTAL DEL REPORTE" :total="report?.total ?? 0" :count="count" :detail="detalle" />
 
       <div v-if="!rangoValido" class="flex flex-col items-center gap-2.5 px-10 py-6 text-center">
-        <p class="m-0 text-[15px] font-extrabold text-[#B8909F]">Revisa las fechas</p>
-        <p class="m-0 text-[12.5px] font-semibold text-[#7A5A68] text-pretty">
+        <p class="m-0 font-display text-[18px] font-extrabold text-fg">Revisa las fechas</p>
+        <p class="m-0 text-[13px] font-medium text-muted text-pretty">
           La fecha de inicio debe ser anterior o igual a la final.
         </p>
       </div>
 
       <div v-else-if="count === 0" class="flex flex-col items-center gap-2.5 px-10 py-6 text-center">
-        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#4A2A36" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M13.5 3.5H7A1.5 1.5 0 0 0 5.5 5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5z" />
-          <path d="M13.5 3.5v5h5" />
+        <svg width="64" height="23" viewBox="0 0 96 34" aria-hidden="true">
+          <ellipse cx="48" cy="17" rx="42" ry="11" fill="none" stroke="var(--color-halo)" stroke-width="7" />
         </svg>
-        <p class="m-0 text-[15px] font-extrabold text-[#B8909F]">No hay gastos entre esas fechas</p>
-        <p class="m-0 text-[12.5px] font-semibold text-[#7A5A68] text-pretty">
+        <p class="m-0 font-display text-[18px] font-extrabold text-fg">No hay gastos entre esas fechas</p>
+        <p class="m-0 text-[13px] font-medium text-muted text-pretty">
           Amplía el rango o elige uno de los atajos de arriba.
         </p>
       </div>
 
       <template v-else>
-        <section class="flex flex-col gap-3.5 px-5">
-          <h2 class="m-0 text-[10px] font-extrabold tracking-[1.8px] text-muted-2">POR CATEGORÍA</h2>
+        <section class="mx-5 flex flex-col gap-3.5 rounded-[20px] border-[1.5px] border-line bg-surface p-[18px]">
+          <h2 class="m-0 text-[10.5px] font-bold tracking-[2px] text-label">POR CATEGORÍA</h2>
           <div v-for="b in bars" :key="b.cat.id" class="flex flex-col gap-2">
             <div class="flex items-center gap-2.5">
-              <span class="shrink-0 text-neon">
+              <span class="shrink-0 text-accent">
                 <CategoryIcon :cat="b.cat" :size="17" />
               </span>
-              <span class="flex-1 text-[13.5px] font-bold text-paper">{{ b.cat.name }}</span>
-              <span class="shrink-0 text-[11.5px] font-bold text-muted">{{ b.countText }}</span>
-              <span class="min-w-[66px] shrink-0 text-right text-[14px] font-extrabold text-white">
+              <span class="flex-1 text-[13.5px] font-semibold text-fg">{{ b.cat.name }}</span>
+              <span class="shrink-0 text-[12px] font-medium text-muted">{{ b.countText }}</span>
+              <span class="min-w-[68px] shrink-0 text-right font-display text-[15px] font-bold text-fg">
                 {{ formatMoney(b.cents) }}
               </span>
             </div>
-            <div class="h-2.5 overflow-hidden rounded-[5px] bg-track">
-              <div class="h-2.5 rounded-[5px] bg-neon" :style="{ width: b.width }" />
+            <div class="h-2.5 overflow-hidden rounded-full bg-track">
+              <div class="h-2.5 rounded-full bg-accent" :style="{ width: b.width }" />
             </div>
           </div>
         </section>
 
-        <section class="mx-5 flex flex-col gap-2.5 border-t-2 border-[#2A1620] pt-4">
-          <h2 class="m-0 mb-1 text-[10px] font-extrabold tracking-[1.8px] text-muted-2">DETALLE</h2>
+        <section class="mx-5 flex flex-col gap-2">
+          <h2 class="m-0 my-1 text-[10.5px] font-bold tracking-[2px] text-label">DETALLE</h2>
           <article
             v-for="e in report?.items"
             :key="e.id"
-            class="flex items-center gap-3 rounded-[19px] border-2 border-line bg-surface px-3.5 py-3"
+            class="flex items-center gap-3 rounded-[18px] border-[1.5px] border-line bg-surface px-3.5 py-3"
           >
             <div
-              class="flex size-[38px] shrink-0 items-center justify-center rounded-[13px] border-2 border-[#3A2029] bg-surface-2 text-neon"
+              class="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-tint text-accent"
             >
               <CategoryIcon :cat="categoryById(e.category)" />
             </div>
             <div class="flex min-w-0 flex-1 flex-col gap-[3px]">
-              <p class="m-0 truncate text-[14.5px] font-bold text-paper">
+              <p class="m-0 truncate text-[14.5px] font-semibold text-fg">
                 {{ e.note || categoryById(e.category).name }}
               </p>
-              <p class="m-0 text-[11.5px] font-semibold text-muted">
+              <p class="m-0 text-[12px] font-medium text-muted">
                 {{ categoryById(e.category).name }} · {{ shortDate(e.spent_on) }}
               </p>
             </div>
-            <p class="m-0 shrink-0 text-[15px] font-extrabold text-white">
+            <p class="m-0 shrink-0 font-display text-[16px] font-bold tracking-[-0.3px] text-fg">
               {{ formatMoney(e.amount_cents) }}
             </p>
           </article>
@@ -206,13 +205,13 @@ async function descargar() {
       </template>
     </div>
 
-    <div class="pb-safe shrink-0 border-t-2 border-[#1F1017] px-5 pt-3.5">
-      <p v-if="errorMsg" class="m-0 mb-2.5 text-[12.5px] font-bold text-[#FFC9DC]">{{ errorMsg }}</p>
+    <div class="pb-safe shrink-0 border-t-[1.5px] border-line bg-bg px-5 pt-3.5">
+      <p v-if="errorMsg" class="m-0 mb-2.5 text-[12.5px] font-bold text-danger">{{ errorMsg }}</p>
       <StickerButton :disabled="!puedeDescargar" @click="descargar">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 4.5v10.5M7.5 10.5 12 15l4.5-4.5M5 19.5h14" />
         </svg>
-        <span class="text-sticker font-display text-[19px] text-white">
+        <span class="font-display text-[19px] font-extrabold tracking-[-0.3px]">
           {{ generando ? 'Generando…' : 'Descargar PDF' }}
         </span>
       </StickerButton>

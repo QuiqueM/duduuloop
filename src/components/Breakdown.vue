@@ -79,48 +79,48 @@ const months = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
-    <section class="flex flex-col gap-3.5">
-      <h2 class="m-0 text-[10px] font-extrabold tracking-[1.8px] text-muted-2">POR CATEGORÍA</h2>
+  <div class="flex flex-col gap-[22px]">
+    <section class="flex flex-col gap-3.5 rounded-[20px] border-[1.5px] border-line bg-surface p-[18px]">
+      <h2 class="m-0 text-[10.5px] font-bold tracking-[2px] text-label">POR CATEGORÍA</h2>
 
-      <p v-if="bars.length === 0" class="m-0 py-4 text-[13.5px] font-bold text-[#7A5A68]">
+      <p v-if="bars.length === 0" class="m-0 py-3 text-[13.5px] font-medium text-muted">
         Sin gastos en este periodo.
       </p>
 
-      <div v-for="b in bars" :key="b.cat.id" class="flex flex-col gap-2">
+      <div v-for="b in bars" :key="b.cat.id" class="flex flex-col gap-[7px]">
         <div class="flex items-center gap-2.5">
-          <span class="shrink-0 text-neon">
+          <span class="shrink-0 text-accent">
             <CategoryIcon :cat="b.cat" :size="17" />
           </span>
-          <span class="flex-1 text-[13.5px] font-bold text-paper">{{ b.cat.name }}</span>
-          <span class="shrink-0 text-[11.5px] font-bold text-muted">{{ b.pct }}</span>
-          <span class="min-w-[66px] shrink-0 text-right text-[14px] font-extrabold text-white">
+          <span class="flex-1 text-[13.5px] font-semibold text-fg">{{ b.cat.name }}</span>
+          <span class="shrink-0 text-[12px] font-medium text-muted">{{ b.pct }}</span>
+          <span class="min-w-[68px] shrink-0 text-right font-display text-[15px] font-bold text-fg">
             {{ formatMoney(b.cents) }}
           </span>
         </div>
-        <div class="h-3 overflow-hidden rounded-md bg-track">
-          <div class="h-3 rounded-md bg-neon" :style="{ width: b.width }" />
+        <div class="h-2.5 overflow-hidden rounded-full bg-track">
+          <div class="h-2.5 rounded-full bg-accent" :style="{ width: b.width }" />
         </div>
       </div>
     </section>
 
-    <section class="flex flex-col gap-3.5 border-t-2 border-[#2A1620] pt-4">
-      <h2 class="m-0 text-[10px] font-extrabold tracking-[1.8px] text-muted-2">ÚLTIMOS 6 MESES</h2>
+    <section class="flex flex-col gap-3.5 rounded-[20px] border-[1.5px] border-line bg-surface p-[18px]">
+      <h2 class="m-0 text-[10.5px] font-bold tracking-[2px] text-label">ÚLTIMOS 6 MESES</h2>
       <div class="flex h-[142px] items-end gap-2.5">
         <div
           v-for="m in months"
           :key="m.key"
           class="flex h-full flex-1 flex-col items-center justify-end gap-[7px]"
         >
-          <span class="min-h-[13px] text-[10px] font-extrabold text-[#FFE4EE]">{{ m.value }}</span>
+          <span class="min-h-[13px] text-[10.5px] font-bold text-fg">{{ m.value }}</span>
           <div
-            class="w-full rounded-t-[5px] rounded-b-[2px]"
-            :class="m.current ? 'bg-neon' : 'bg-neon-dim'"
+            class="w-full rounded-t-[8px] rounded-b-[3px]"
+            :class="m.current ? 'bg-accent' : 'bg-accent-soft'"
             :style="{ height: m.height }"
           />
           <span
-            class="text-[10.5px] font-extrabold uppercase tracking-[0.4px]"
-            :class="m.current ? 'text-[#FFE4EE]' : 'text-muted-2'"
+            class="text-[10.5px] font-bold uppercase tracking-[0.5px]"
+            :class="m.current ? 'text-fg' : 'text-muted'"
           >
             {{ m.label }}
           </span>

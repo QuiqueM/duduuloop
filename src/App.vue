@@ -15,7 +15,7 @@ watch(isSignedIn, (activa) => {
 
 <template>
   <div
-    class="mx-auto flex h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-ink"
+    class="mx-auto flex h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden bg-bg"
     style="padding-top: calc(env(safe-area-inset-top, 0px) + 8px)"
   >
     <RouterView />
